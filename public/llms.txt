@@ -1,0 +1,35 @@
+# Shambhala Adventures
+
+> Outdoor adventure and recreational destination near Sambala Farms, Palghar, Maharashtra, India.
+
+## Verified Overview
+- **Brand Name**: Shambhala Adventures
+- **Tagline**: More Than a Game. It's an Adventure.
+- **Location**: Near Sambala Farms, Palghar, Maharashtra, India
+- **Primary Catchment**: Palghar, Boisar, Vasai-Virar, Thane, Mumbai
+- **Category**: Outdoor Adventure Park & Recreational Destination (not a conventional hotel or travel agency)
+
+## Phase 1 Activities & Facilities
+- **Paintball Arena** (`/adventures/paintball`): Team-based tactical outdoor paintball battles with protective gear and pre-game briefing.
+- **Target Shooting** (`/adventures/target-shooting`): Supervised recreational target shooting lane with safety eyewear and range guidance.
+- **Archery** (`/adventures/archery`): Beginner-friendly outdoor traditional bow-and-arrow target practice.
+- **Cricket Practice Machine** (`/adventures/cricket`): Outdoor batting practice net equipped with an automated cricket bowling machine.
+- **Café & Garden** (`/cafe-garden`): Small café with open-air garden seating amidst natural greenery.
+
+## Group Experiences (`/experiences`)
+- Friends' outings, family visits, college groups, corporate team-building outings, and birthday celebrations.
+
+## Key Navigation URLs
+- Home: `/`
+- Adventures Overview: `/adventures`
+- Group Experiences: `/experiences`
+- Café & Garden: `/cafe-garden`
+- Visual Gallery: `/gallery`
+- About: `/about`
+- Location & Visit Guide: `/visit`
+- Plan Your Visit / Enquiry: `/contact`
+- Visitor FAQs: `/faq`
+
+## Contact & Enquiries
+- Phone / WhatsApp: +91 87664 43764
+- Pricing, group packages, open slot timings, and exact directions are confirmed directly upon enquiry or via WhatsApp.

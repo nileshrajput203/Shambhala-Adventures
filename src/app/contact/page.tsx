@@ -1,0 +1,137 @@
+import React, { Suspense } from "react";
+import { MapPin, Clock, Phone, Mail } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
+import { getPhoneHref, siteConfig } from "@/config/site";
+import { PageHero } from "@/components/layout/PageHero";
+import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { VisitActionButtons } from "@/components/ui/VisitActionButtons";
+
+export const metadata = buildPageMetadata({
+  title: "Plan Your Visit & Booking Enquiry | Shambhala Adventures Palghar",
+  description:
+    "Enquire online or connect with Shambhala Adventures near Sambala Farms, Palghar for Paintball, Target Shooting, Archery, Cricket Practice, and group outings.",
+  path: "/contact",
+});
+
+export default function ContactPage() {
+  const phoneHref = getPhoneHref();
+  return (
+    <>
+      <PageHero
+        eyebrow="Bookings & Enquiries"
+        title="Plan Your Visit."
+        description="Tell us when you are visiting, how many people are in your group, and which arenas you want to experience. We confirm availability and details directly."
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Contact & Booking", path: "/contact" },
+        ]}
+      />
+
+      <section className="bg-charcoal py-16 text-ivory sm:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid gap-12 lg:grid-cols-12 lg:items-start">
+          {/* Enquiry Form */}
+          <div className="lg:col-span-7">
+            <Suspense
+              fallback={
+                <div className="border border-sand/20 bg-charcoal-card p-10 text-sm text-sand">
+                  Loading enquiry form...
+                </div>
+              }
+            >
+              <EnquiryForm />
+            </Suspense>
+          </div>
+
+          {/* Direct Contact & Configuration Details */}
+          <aside className="lg:col-span-5 space-y-6">
+            <div className="border border-sand/20 bg-olive/35 p-7 sm:p-8 space-y-6">
+              <div>
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-orange">
+                  Direct Channels
+                </span>
+                <h2 className="mt-2 font-display text-3xl font-extrabold uppercase text-ivory">
+                  Reach Shambhala Adventures
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-sm">
+                <div className="flex items-start gap-3 border-b border-sand/15 pb-4">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
+                      Location
+                    </span>
+                    <span>{siteConfig.location.fullAddress}</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 border-b border-sand/15 pb-4">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
+                      Phone / WhatsApp
+                    </span>
+                    {phoneHref && siteConfig.contact.phone ? (
+                      <a
+                        href={phoneHref}
+                        className="font-semibold text-ivory hover:text-orange transition-colors"
+                      >
+                        {siteConfig.contact.phone}
+                      </a>
+                    ) : (
+                      <span className="text-ivory/80">
+                        {siteConfig.contact.phonePlaceholder}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {siteConfig.contact.email && (
+                  <div className="flex items-start gap-3 border-b border-sand/15 pb-4">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+                    <div>
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
+                        Email
+                      </span>
+                      <a
+                        href={`mailto:${siteConfig.contact.email}`}
+                        className="text-ivory/85 hover:text-orange transition-colors"
+                      >
+                        {siteConfig.contact.email}
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex items-start gap-3">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
+                      Hours
+                    </span>
+                    <span className="text-ivory/80">
+                      {siteConfig.contact.openingHours ??
+                        siteConfig.contact.openingHoursPlaceholder}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <VisitActionButtons />
+              </div>
+            </div>
+
+            <div className="border border-sand/15 bg-charcoal-card p-6 text-xs leading-relaxed text-ivory/70">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-sand mb-2">
+                Serving Visitors From
+              </span>
+              Palghar · Boisar · Vasai-Virar · Thane · Mumbai &amp; surrounding Maharashtra
+              regions.
+            </div>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+}

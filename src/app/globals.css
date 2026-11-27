@@ -1,26 +1,123 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Official Shambhala Adventures Brand Tokens */
+  --sh-olive: #1F2A1F;
+  --sh-olive-deep: #141C14;
+  --sh-olive-muted: #2E3D2E;
+  --sh-orange: #F57C00;
+  --sh-orange-bright: #FF8F1F;
+  --sh-sand: #C9B28B;
+  --sh-sand-soft: #DFCFAF;
+  --sh-ivory: #F8F6EF;
+  --sh-charcoal: #0B0B0B;
+  --sh-charcoal-card: #121412;
+
+  /* Semantic Tokens */
+  --background: var(--sh-charcoal);
+  --foreground: var(--sh-ivory);
+  --border-dark: rgba(201, 178, 139, 0.18);
+  --border-light: rgba(31, 42, 31, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-olive: var(--sh-olive);
+  --color-olive-deep: var(--sh-olive-deep);
+  --color-olive-muted: var(--sh-olive-muted);
+  --color-orange: var(--sh-orange);
+  --color-orange-bright: var(--sh-orange-bright);
+  --color-sand: var(--sh-sand);
+  --color-sand-soft: var(--sh-sand-soft);
+  --color-ivory: var(--sh-ivory);
+  --color-charcoal: var(--sh-charcoal);
+  --color-charcoal-card: var(--sh-charcoal-card);
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--sh-charcoal);
+  color: var(--sh-ivory);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--sh-charcoal);
+  color: var(--sh-ivory);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--sh-orange);
+  color: var(--sh-charcoal);
+}
+
+/* Subtle dot texture overlay */
+.sh-grain {
+  background-image: radial-gradient(rgba(248, 246, 239, 0.055) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Fluid editorial display typography */
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(2.65rem, 8.2vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5.2vw, 4.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.display-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sh-orange);
+  outline-offset: 3px;
+}
+
+@keyframes sh-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-sh-marquee {
+  display: flex;
+  width: max-content;
+  animation: sh-marquee 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sh-marquee {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }
