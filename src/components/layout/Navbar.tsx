@@ -94,115 +94,135 @@ export function Navbar() {
             : "bg-gradient-to-b from-charcoal/80 via-charcoal/35 to-transparent py-4 md:py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 sm:px-8 lg:px-8 xl:px-10">
+          {/* Left Navigation (Desktop) / Balance Spacer (Mobile) */}
+          <div className="flex items-center">
+            <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-3 xl:gap-6 whitespace-nowrap">
+              <Link
+                href="/"
+                className={`text-[11px] xl:text-xs font-semibold uppercase tracking-[0.11em] xl:tracking-[0.15em] transition-colors ${
+                  pathname === "/" ? "text-orange" : "text-ivory/85 hover:text-ivory"
+                }`}
+              >
+                Home
+              </Link>
+
+              {/* Adventures Dropdown */}
+              <div ref={dropdownRef} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={adventuresOpen}
+                  aria-haspopup="true"
+                  onClick={() => setDropdownPath(adventuresOpen ? null : pathname)}
+                  className={`inline-flex items-center gap-1 text-[11px] xl:text-xs font-semibold uppercase tracking-[0.11em] xl:tracking-[0.15em] transition-colors cursor-pointer ${
+                    isAdventureActive ? "text-orange" : "text-ivory/85 hover:text-ivory"
+                  }`}
+                >
+                  Adventures
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      adventuresOpen ? "rotate-180 text-orange" : ""
+                    }`}
+                  />
+                </button>
+
+                {adventuresOpen && (
+                  <div className="absolute left-0 top-full mt-4 w-[360px] border border-sand/20 bg-charcoal-card/98 p-4 shadow-2xl backdrop-blur-xl whitespace-normal">
+                    <div className="mb-3 flex items-center justify-between border-b border-sand/15 pb-2.5">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-sand">
+                        Outdoor Arenas
+                      </span>
+                      <Link
+                        href="/adventures"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-orange hover:underline"
+                      >
+                        All Adventures
+                        <ArrowUpRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+                    <ul className="space-y-1">
+                      {phase1Activities.map((activity) => (
+                        <li key={activity.id}>
+                          <Link
+                            href={`/adventures/${activity.slug}`}
+                            className={`group flex items-start justify-between p-2.5 transition-colors ${
+                              pathname === `/adventures/${activity.slug}`
+                                ? "bg-olive text-ivory"
+                                : "hover:bg-olive/60 text-ivory/90"
+                            }`}
+                          >
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <span className="font-mono text-[10px] text-orange">
+                                  {activity.indexLabel}
+                                </span>
+                                <span className="text-sm font-semibold tracking-wide">
+                                  {activity.name}
+                                </span>
+                              </div>
+                              <p className="mt-0.5 text-xs text-ivory/60 line-clamp-1">
+                                {activity.tagline}
+                              </p>
+                            </div>
+                            <ArrowUpRight className="mt-0.5 h-4 w-4 text-sand/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              {primaryLinks.slice(1, 3).map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`text-[11px] xl:text-xs font-semibold uppercase tracking-[0.11em] xl:tracking-[0.15em] transition-colors ${
+                      active ? "text-orange" : "text-ivory/85 hover:text-ivory"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Centered Brand Logo */}
           <Link
             href="/"
             aria-label="Shambhala Adventures Home"
-            className="relative z-50 flex items-center"
+            className="relative z-50 flex shrink-0 items-center justify-center justify-self-center"
           >
-            <ShambhalaLogo variant="ivory" className="h-9 sm:h-11 w-auto" />
+            <ShambhalaLogo variant="ivory" className="h-7 sm:h-8 xl:h-10 w-auto" />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
-            <Link
-              href="/"
-              className={`text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
-                pathname === "/" ? "text-orange" : "text-ivory/85 hover:text-ivory"
-              }`}
-            >
-              Home
-            </Link>
+          {/* Right Navigation, Desktop CTA & Mobile Trigger */}
+          <div className="flex items-center justify-end gap-3 xl:gap-6">
+            <nav aria-label="Secondary navigation" className="hidden lg:flex items-center gap-3 xl:gap-6 whitespace-nowrap">
+              {primaryLinks.slice(3).map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`text-[11px] xl:text-xs font-semibold uppercase tracking-[0.11em] xl:tracking-[0.15em] transition-colors ${
+                      active ? "text-orange" : "text-ivory/85 hover:text-ivory"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
 
-            {/* Adventures Dropdown */}
-            <div ref={dropdownRef} className="relative">
-              <button
-                type="button"
-                aria-expanded={adventuresOpen}
-                aria-haspopup="true"
-                onClick={() => setDropdownPath(adventuresOpen ? null : pathname)}
-                className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
-                  isAdventureActive ? "text-orange" : "text-ivory/85 hover:text-ivory"
-                }`}
-              >
-                Adventures
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    adventuresOpen ? "rotate-180 text-orange" : ""
-                  }`}
-                />
-              </button>
-
-              {adventuresOpen && (
-                <div className="absolute left-0 top-full mt-4 w-[360px] border border-sand/20 bg-charcoal-card/98 p-4 shadow-2xl backdrop-blur-xl">
-                  <div className="mb-3 flex items-center justify-between border-b border-sand/15 pb-2.5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-sand">
-                      Outdoor Arenas
-                    </span>
-                    <Link
-                      href="/adventures"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-orange hover:underline"
-                    >
-                      All Adventures
-                      <ArrowUpRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                  <ul className="space-y-1">
-                    {phase1Activities.map((activity) => (
-                      <li key={activity.id}>
-                        <Link
-                          href={`/adventures/${activity.slug}`}
-                          className={`group flex items-start justify-between p-2.5 transition-colors ${
-                            pathname === `/adventures/${activity.slug}`
-                              ? "bg-olive text-ivory"
-                              : "hover:bg-olive/60 text-ivory/90"
-                          }`}
-                        >
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono text-[10px] text-orange">
-                                {activity.indexLabel}
-                              </span>
-                              <span className="text-sm font-semibold tracking-wide">
-                                {activity.name}
-                              </span>
-                            </div>
-                            <p className="mt-0.5 text-xs text-ivory/60 line-clamp-1">
-                              {activity.tagline}
-                            </p>
-                          </div>
-                          <ArrowUpRight className="mt-0.5 h-4 w-4 text-sand/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-orange" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-
-            {primaryLinks.slice(1).map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
-                    active ? "text-orange" : "text-ivory/85 hover:text-ivory"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop CTA + Mobile Trigger */}
-          <div className="flex items-center gap-3">
-            <div className="hidden lg:block">
+            <div className="hidden lg:block shrink-0">
               <MagneticButton>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 bg-orange px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-charcoal transition-colors hover:bg-orange-bright"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap bg-orange px-3.5 xl:px-5 py-2.5 text-[11px] xl:text-xs font-bold uppercase tracking-[0.12em] xl:tracking-[0.14em] text-charcoal transition-colors hover:bg-orange-bright"
                 >
                   Plan Your Visit
                   <ArrowUpRight className="h-4 w-4" />

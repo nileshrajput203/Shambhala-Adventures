@@ -23,7 +23,7 @@ export default function GalleryPage() {
         ]}
       />
 
-      <section className="bg-charcoal py-16 text-ivory sm:py-24">
+      <section className="bg-charcoal py-16 text-ivory sm:py-24 sh-tactical-grid">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <GalleryClientView />
         </div>

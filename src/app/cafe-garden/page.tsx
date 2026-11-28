@@ -37,7 +37,7 @@ export default function CafeGardenPage() {
         </Link>
       </PageHero>
 
-      <section className="bg-ivory py-20 text-charcoal sm:py-28">
+      <section className="bg-ivory py-20 text-charcoal sm:py-28 sh-topo-light">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5 space-y-6">
@@ -103,7 +103,7 @@ export default function CafeGardenPage() {
         </div>
       </section>
 
-      <section className="bg-charcoal py-20 text-ivory">
+      <section className="bg-charcoal py-20 text-ivory sh-tactical-grid">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-8">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-orange">

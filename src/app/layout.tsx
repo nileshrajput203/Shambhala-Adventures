@@ -4,6 +4,8 @@ import "./globals.css";
 import { SmoothScrolling, CustomCursor } from "@/components/motion/GsapEngine";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { FloatingSocialActions } from "@/components/layout/FloatingSocialActions";
+import { Preloader } from "@/components/layout/Preloader";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { AnalyticsScript } from "@/components/seo/AnalyticsScript";
 import { buildLocalBusinessSchema } from "@/lib/seo";
@@ -65,6 +67,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-charcoal text-ivory font-sans">
         <AnalyticsScript />
         <StructuredData data={buildLocalBusinessSchema()} />
+        <Preloader />
         <SmoothScrolling>
           <CustomCursor />
           <a
@@ -78,6 +81,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <FloatingSocialActions />
         </SmoothScrolling>
       </body>
     </html>

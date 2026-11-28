@@ -54,7 +54,7 @@ export default function AboutPage() {
       />
 
       {/* Brand Introduction & Vision */}
-      <section className="bg-ivory py-20 text-charcoal sm:py-28">
+      <section className="bg-ivory py-20 text-charcoal sm:py-28 sh-topo-light">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-6">
             <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-orange">
@@ -103,7 +103,7 @@ export default function AboutPage() {
       </section>
 
       {/* Brand Identity Values */}
-      <section className="bg-olive py-20 text-ivory sm:py-24">
+      <section className="bg-olive py-20 text-ivory sm:py-24 sh-topo-dark">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-12">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-orange">

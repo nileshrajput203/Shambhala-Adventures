@@ -4,11 +4,12 @@ import { allFaqs } from "@/config/faqs";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { HeroSection } from "@/components/home/HeroSection";
 import { MapTrailSection } from "@/components/home/MapTrailSection";
-import { BrandIntroSection } from "@/components/home/BrandIntroSection";
 import { ExploreAdventuresSection } from "@/components/home/ExploreAdventuresSection";
+import { PolaroidShowcaseSection } from "@/components/home/PolaroidShowcaseSection";
 import { ExperienceStorySection } from "@/components/home/ExperienceStorySection";
+import { AdventureReelsSection } from "@/components/home/AdventureReelsSection";
 import { GroupsAndCafeSection } from "@/components/home/GroupsAndCafeSection";
-import { GalleryAndReviewsSection } from "@/components/home/GalleryAndReviewsSection";
+import { FaqShowcaseSection } from "@/components/home/FaqShowcaseSection";
 import { LocationAeoCtaSection } from "@/components/home/LocationAeoCtaSection";
 
 export const metadata = buildPageMetadata({
@@ -26,11 +27,12 @@ export default function HomePage() {
       <StructuredData data={buildFAQSchema(topFaqs)} />
       <HeroSection />
       <MapTrailSection />
-      <BrandIntroSection />
       <ExploreAdventuresSection />
+      <PolaroidShowcaseSection />
       <ExperienceStorySection />
+      <AdventureReelsSection />
       <GroupsAndCafeSection />
-      <GalleryAndReviewsSection />
+      <FaqShowcaseSection />
       <LocationAeoCtaSection />
     </>
   );

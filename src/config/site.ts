@@ -85,7 +85,9 @@ export const siteConfig: SiteConfig = {
     gaMeasurementId: cleanEnv(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID),
   },
   social: {
-    instagram: cleanEnv(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+    instagram:
+      cleanEnv(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ??
+      "https://www.instagram.com/shambhala.adventures/",
     facebook: cleanEnv(process.env.NEXT_PUBLIC_FACEBOOK_URL),
     youtube: cleanEnv(process.env.NEXT_PUBLIC_YOUTUBE_URL),
   },

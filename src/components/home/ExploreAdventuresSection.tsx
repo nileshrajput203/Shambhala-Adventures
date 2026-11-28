@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Crosshair } from "lucide-react";
 import { phase1Activities } from "@/config/activities";
@@ -116,19 +115,12 @@ export function ExploreAdventuresSection() {
                       ))}
                     </div>
 
-                    {/* Mobile Inline Image */}
+                    {/* Mobile Inline Blank Grey Preview */}
                     <Link
                       href={`/adventures/${activity.slug}`}
-                      className="relative block aspect-[4/3] w-full overflow-hidden lg:hidden"
-                    >
-                      <Image
-                        src={activity.heroImage.src}
-                        alt={activity.heroImage.alt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                    </Link>
+                      aria-label={`Explore ${activity.name}`}
+                      className="relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-[#D8D8D3] lg:hidden"
+                    />
 
                     <div className="pt-1">
                       <Link
@@ -150,25 +142,11 @@ export function ExploreAdventuresSection() {
             <Link
               href={`/adventures/${activeActivity.slug}`}
               data-cursor="EXPLORE"
-              className="group relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-charcoal-card"
+              className="group relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-[#D8D8D3]"
             >
-              {phase1Activities.map((activity) => (
-                <Image
-                  key={activity.id}
-                  src={activity.heroImage.src}
-                  alt={activity.heroImage.alt}
-                  fill
-                  sizes="48vw"
-                  className={`object-cover transition-all duration-700 ${
-                    activity.slug === activeActivity.slug
-                      ? "opacity-100 scale-100 group-hover:scale-105"
-                      : "opacity-0 scale-105 pointer-events-none"
-                  }`}
-                />
-              ))}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/25 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-7">
                 <div>

@@ -88,10 +88,10 @@ export const mediaAssets: Record<string, MediaAsset> = {
 };
 
 export const heroVideoConfig = {
-  /** Replace public/videos/hero-adventure.webm with final on-site footage when ready */
-  src: "/videos/hero-adventure.webm",
+  /** Official Shambhala Adventures homepage hero video */
+  src: "/videos/hero-adventure.mp4",
   poster: "/images/hero-adventure.jpg",
-  isIllustrativePreview: true,
+  isIllustrativePreview: false,
 };
 
 export const galleryCollection: MediaAsset[] = [
@@ -103,4 +103,83 @@ export const galleryCollection: MediaAsset[] = [
   mediaAssets.groupExperience,
   mediaAssets.shambhalaGrounds,
   mediaAssets.heroAdventure,
+];
+
+export interface ReelItem {
+  id: string;
+  title: string;
+  tag: string;
+  caption: string;
+  poster: string;
+  alt: string;
+  /** Optional vertical 9:16 video path in /public/videos/ */
+  videoSrc?: string;
+  href: string;
+}
+
+export const reelsCollection: ReelItem[] = [
+  {
+    id: "reel-paintball",
+    title: "Paintball Bunker Clash",
+    tag: "Paintball",
+    caption: "Fast 5v5 tactical matches through wooden bunkers.",
+    poster: mediaAssets.paintballArena.src,
+    alt: mediaAssets.paintballArena.alt,
+    href: "/adventures/paintball",
+  },
+  {
+    id: "reel-archery",
+    title: "Open-Air Archery",
+    tag: "Archery",
+    caption: "Draw, aim, and release under the Palghar tree canopy.",
+    poster: mediaAssets.archeryRange.src,
+    alt: mediaAssets.archeryRange.alt,
+    href: "/adventures/archery",
+  },
+  {
+    id: "reel-grounds",
+    title: "Inside Shambhala",
+    tag: "Palghar Grounds",
+    caption: "A full-day outdoor escape just near Sambala Farms.",
+    poster: mediaAssets.heroAdventure.src,
+    alt: mediaAssets.heroAdventure.alt,
+    videoSrc: heroVideoConfig.src,
+    href: "/experiences",
+  },
+  {
+    id: "reel-target",
+    title: "Precision Target Lane",
+    tag: "Target Shooting",
+    caption: "Supervised range sessions built for steady focus.",
+    poster: mediaAssets.targetShooting.src,
+    alt: mediaAssets.targetShooting.alt,
+    href: "/adventures/target-shooting",
+  },
+  {
+    id: "reel-cricket",
+    title: "Bowling Machine Overs",
+    tag: "Cricket Net",
+    caption: "Dial up the pace and face consistent deliveries.",
+    poster: mediaAssets.cricketPractice.src,
+    alt: mediaAssets.cricketPractice.alt,
+    href: "/adventures/cricket-practice",
+  },
+  {
+    id: "reel-groups",
+    title: "Squads & Weekend Trips",
+    tag: "Group Outing",
+    caption: "Friends, college crews, and office teams off their phones.",
+    poster: mediaAssets.groupExperience.src,
+    alt: mediaAssets.groupExperience.alt,
+    href: "/experiences",
+  },
+  {
+    id: "reel-cafe",
+    title: "Cool Off in the Garden",
+    tag: "Café & Garden",
+    caption: "Shaded lawn seating and cold drinks between rounds.",
+    poster: mediaAssets.cafeGarden.src,
+    alt: mediaAssets.cafeGarden.alt,
+    href: "/cafe-garden",
+  },
 ];

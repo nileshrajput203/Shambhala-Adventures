@@ -1,5 +1,6 @@
 import React from "react";
 import FuzzyGazeFooter, { type FooterColumn } from "@/components/ui/fuzzy-gaze-footer";
+import { ShambhalaLogo } from "@/components/brand/ShambhalaLogo";
 import { phase1Activities } from "@/config/activities";
 import { getPhoneHref, getWhatsAppUrl, siteConfig } from "@/config/site";
 
@@ -62,12 +63,21 @@ export function Footer() {
 
   return (
     <FuzzyGazeFooter
-      wordmark="Shambhala"
+      wordmark="Shambhala Adventures"
+      wordmarkNode={
+        <ShambhalaLogo
+          variant="ivory"
+          className="h-8 sm:h-9 lg:h-10 xl:h-11 w-auto"
+        />
+      }
       wordmarkHref="/"
       columns={columns}
       bottomLabel={bellyLabel}
       bottomHref={bellyHref}
-      className="[&_.fgf-in]:!pt-24 md:[&_.fgf-in]:!pt-28"
+      background="#7D8378"
+      tintFilter="sage"
+      rain
+      className="[&_.fgf-in]:!pt-24 md:[&_.fgf-in]:!pt-28 [&_.fgf-logo]:!mt-0 [&_.fgf-word]:!leading-none"
     />
   );
 }

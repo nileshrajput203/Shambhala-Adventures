@@ -42,11 +42,12 @@ export function PageHero({
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/75 to-charcoal/60"
           />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 sh-noise" />
         </div>
       ) : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-0 bg-olive-deep/40 sh-grain"
+          className="absolute inset-0 z-0 bg-olive-deep/40 sh-topo-dark"
         />
       )}
 

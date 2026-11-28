@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { mediaAssets } from "@/config/media";
+import { Coffee, Compass, Crosshair } from "lucide-react";
 import { SplitTextReveal, usePrefersReducedMotion } from "@/components/motion/GsapEngine";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -15,19 +14,22 @@ const chapters = [
     step: "01",
     title: "Arrive & Gear Up",
     copy: "Leave Mumbai and Thane highway traffic behind. Check in surrounded by Palghar greenery, hear the safety briefing, and fit your protective gear.",
-    image: mediaAssets.paintballArena,
+    meta: "Safety Briefing · Gear Fit",
+    icon: Compass,
   },
   {
     step: "02",
     title: "Play Across Four Zones",
     copy: "Move from Paintball team matches to Target Shooting, outdoor Archery, and overs against the Cricket Practice Machine.",
-    image: mediaAssets.archeryRange,
+    meta: "4 Outdoor Zones · Staff Supervised",
+    icon: Crosshair,
   },
   {
     step: "03",
     title: "Break at the Garden",
     copy: "Cool off between rounds in our shaded Café and Garden seating area with cold drinks, snacks, and open lawn space.",
-    image: mediaAssets.cafeGarden,
+    meta: "Shaded Lawn · Refreshments",
+    icon: Coffee,
   },
 ];
 
@@ -71,7 +73,7 @@ export function ExperienceStorySection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-olive py-20 text-ivory sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-olive py-20 text-ivory sm:py-28 lg:py-32 sh-topo-dark"
     >
       {/* Kinetic Marquee Banner */}
       <div
@@ -113,36 +115,38 @@ export function ExperienceStorySection() {
         </div>
 
         <div ref={trackRef} className="mt-14 grid gap-6 lg:grid-cols-3">
-          {chapters.map((chapter) => (
-            <article
-              key={chapter.step}
-              data-story-card
-              className="group flex flex-col border border-sand/20 bg-olive-deep/90"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <Image
-                  src={chapter.image.src}
-                  alt={chapter.image.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute top-4 left-4 bg-charcoal/85 px-3 py-1 font-mono text-xs font-bold text-orange">
-                  STEP {chapter.step}
-                </div>
-              </div>
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+          {chapters.map((chapter) => {
+            const Icon = chapter.icon;
+            return (
+              <article
+                key={chapter.step}
+                data-story-card
+                className="flex flex-col justify-between border border-sand/20 bg-olive-deep/90 p-7 sm:p-8"
+              >
                 <div>
-                  <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-ivory sm:text-3xl">
+                  <div className="flex items-center justify-between">
+                    <span className="border border-orange/40 bg-charcoal/60 px-3 py-1 font-mono text-xs font-bold text-orange">
+                      STEP {chapter.step}
+                    </span>
+                    <span className="flex h-10 w-10 items-center justify-center border border-sand/20 bg-olive/60 text-orange">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                  </div>
+
+                  <h3 className="mt-7 font-display text-2xl font-bold uppercase tracking-tight text-ivory sm:text-3xl">
                     {chapter.title}
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-ivory/75">
                     {chapter.copy}
                   </p>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className="mt-8 border-t border-sand/15 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-sand/75">
+                  {chapter.meta}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

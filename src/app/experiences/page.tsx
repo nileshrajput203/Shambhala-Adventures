@@ -75,7 +75,7 @@ export default function ExperiencesPage() {
         </Link>
       </PageHero>
 
-      <section className="bg-ivory py-20 text-charcoal sm:py-28">
+      <section className="bg-ivory py-20 text-charcoal sm:py-28 sh-topo-light">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl mb-14">
             <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-orange">
@@ -143,7 +143,7 @@ export default function ExperiencesPage() {
         </div>
       </section>
 
-      <section className="bg-charcoal py-16 text-ivory">
+      <section className="bg-charcoal py-16 text-ivory sh-tactical-grid">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 relative aspect-[16/10] overflow-hidden border border-sand/20">
             <Image
