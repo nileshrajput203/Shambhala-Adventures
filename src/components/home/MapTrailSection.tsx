@@ -513,7 +513,7 @@ export function MapTrailSection() {
       {/* Bottom HUD Bar */}
       <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 mx-auto flex max-w-[1440px] items-center justify-between px-5 font-mono text-[10px] uppercase tracking-[0.2em] text-sand/75 sm:px-8 lg:px-12">
         <span>Scroll along the trail · Tap a card to open</span>
-        <span className="hidden sm:inline text-orange">Near Sambala Farms, Palghar</span>
+        <span className="hidden sm:inline text-orange">Near Shambhala Farms, Palghar</span>
       </div>
     </section>
   );

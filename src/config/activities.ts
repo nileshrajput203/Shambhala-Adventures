@@ -47,7 +47,7 @@ export const phase1Activities: ActivityItem[] = [
       "Team-based outdoor paintball rounds built for friends, college groups, and corporate outings who want real competition outdoors.",
     seoTitle: "Paintball Arena in Palghar | Shambhala Adventures near Mumbai",
     seoDescription:
-      "Play team-based outdoor paintball in Palghar at Shambhala Adventures, near Sambala Farms. Open for friends, college groups, and corporate outings near Mumbai.",
+      "Play team-based outdoor paintball in Palghar at Shambhala Adventures, near Shambhala Farms. Open for friends, college groups, and corporate outings near Mumbai.",
     heroImage: mediaAssets.paintballArena,
     gallery: [mediaAssets.paintballArena, mediaAssets.heroAdventure, mediaAssets.groupExperience],
     phase: 1,
@@ -185,7 +185,7 @@ export const phase1Activities: ActivityItem[] = [
       "Step onto the outdoor range and learn draw, anchor, and release with traditional bows surrounded by open greenery.",
     seoTitle: "Outdoor Archery near Mumbai & Palghar | Shambhala Adventures",
     seoDescription:
-      "Try beginner-friendly outdoor archery in Palghar at Shambhala Adventures. Traditional bow-and-arrow target practice near Sambala Farms.",
+      "Try beginner-friendly outdoor archery in Palghar at Shambhala Adventures. Traditional bow-and-arrow target practice near Shambhala Farms.",
     heroImage: mediaAssets.archeryRange,
     gallery: [mediaAssets.archeryRange, mediaAssets.shambhalaGrounds, mediaAssets.groupExperience],
     phase: 1,

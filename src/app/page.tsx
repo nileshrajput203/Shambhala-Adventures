@@ -15,7 +15,7 @@ import { LocationAeoCtaSection } from "@/components/home/LocationAeoCtaSection";
 export const metadata = buildPageMetadata({
   title: "Shambhala Adventures | Outdoor Adventure Park in Palghar near Mumbai",
   description:
-    "Outdoor Paintball Arena, Target Shooting, Archery, Cricket Practice Machine & Café Garden near Sambala Farms in Palghar, Maharashtra. Built for weekend outings from Palghar, Thane, and Mumbai.",
+    "Outdoor Paintball Arena, Target Shooting, Archery, Cricket Practice Machine & Café Garden near Shambhala Farms in Palghar, Maharashtra. Built for weekend outings from Palghar, Thane, and Mumbai.",
   path: "/",
 });
 

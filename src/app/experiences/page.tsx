@@ -10,7 +10,7 @@ import { VisitActionButtons } from "@/components/ui/VisitActionButtons";
 export const metadata = buildPageMetadata({
   title: "Group Experiences, Corporate Outings & College Trips in Palghar",
   description:
-    "Host friends' outings, family visits, college trips, corporate team-building days, and birthday celebrations at Shambhala Adventures near Sambala Farms, Palghar.",
+    "Host friends' outings, family visits, college trips, corporate team-building days, and birthday celebrations at Shambhala Adventures near Shambhala Farms, Palghar.",
   path: "/experiences",
   image: "/images/group-experience.jpg",
 });

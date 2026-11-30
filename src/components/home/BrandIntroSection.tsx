@@ -49,14 +49,14 @@ export function BrandIntroSection() {
 
           <div className="lg:col-span-9">
             <SplitTextReveal
-              text="An Open-Air Adventure Ground Near Sambala Farms."
+              text="An Open-Air Adventure Ground Near Shambhala Farms."
               as="h2"
               className="display-section font-extrabold text-charcoal"
             />
             <div className="mt-8 grid gap-8 md:grid-cols-2">
               <p className="text-base leading-relaxed text-olive/90 sm:text-lg">
                 Shambhala Adventures gives groups from Mumbai, Thane, and Palghar a green outdoor
-                spot near <strong className="font-semibold text-charcoal">Sambala Farms</strong>{" "}
+                spot near <strong className="font-semibold text-charcoal">Shambhala Farms</strong>{" "}
                 to put phones away and spend the day playing together.
               </p>
               <div className="space-y-4">

@@ -13,7 +13,7 @@ import { mediaAssets } from "@/config/media";
 export const metadata = buildPageMetadata({
   title: "Visit Shambhala Adventures | Location & Directions in Palghar",
   description:
-    "Plan your visit to Shambhala Adventures near Sambala Farms, Palghar, Maharashtra. Find location details, visitor preparation tips, and direct enquiry options.",
+    "Plan your visit to Shambhala Adventures near Shambhala Farms, Palghar, Maharashtra. Find location details, visitor preparation tips, and direct enquiry options.",
   path: "/visit",
 });
 
@@ -36,7 +36,7 @@ export default function VisitPage() {
       <PageHero
         eyebrow="Location & Visitor Guide"
         title="Visit Shambhala Adventures."
-        description="Located near Sambala Farms in Palghar, Maharashtra, within an easy drive for weekend outings from Palghar, Thane, and Mumbai."
+        description="Located near Shambhala Farms in Palghar, Maharashtra, within an easy drive for weekend outings from Palghar, Thane, and Mumbai."
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "Visit Us", path: "/visit" },
@@ -72,7 +72,7 @@ export default function VisitPage() {
                         Landmark &amp; Directions
                       </span>
                       <p className="mt-2 font-display text-3xl font-bold uppercase text-ivory">
-                        Near Sambala Farms, Palghar
+                        Near Shambhala Farms, Palghar
                       </p>
                       <p className="mt-2 max-w-md text-sm text-ivory/75">
                         Message us on WhatsApp or send an enquiry and our team will share the
@@ -83,7 +83,7 @@ export default function VisitPage() {
                   </div>
                   <div className="mt-8 border-t border-sand/15 pt-4 flex flex-wrap items-center justify-between gap-4">
                     <span className="font-mono text-xs text-sand">
-                      Landmark: Sambala Farms, Palghar, Maharashtra
+                      Landmark: Shambhala Farms, Palghar, Maharashtra
                     </span>
                     {siteConfig.location.mapsUrl ? (
                       <a

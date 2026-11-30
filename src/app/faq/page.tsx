@@ -22,7 +22,7 @@ export default function FaqPage() {
       <PageHero
         eyebrow="Visitor Answers"
         title="Frequently Asked Questions."
-        description="Answers about our outdoor activities, safety gear, group bookings, and reaching Shambhala Adventures near Sambala Farms, Palghar."
+        description="Answers about our outdoor activities, safety gear, group bookings, and reaching Shambhala Adventures near Shambhala Farms, Palghar."
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "FAQ", path: "/faq" },

@@ -36,7 +36,7 @@ const polaroidSlides: Slide[] = [
   },
   {
     title: "Palghar Grounds",
-    caption: "Green open air near Sambala Farms, away from city traffic.",
+    caption: "Green open air near Shambhala Farms, away from city traffic.",
     palette: "alpine",
     seed: 55,
   },

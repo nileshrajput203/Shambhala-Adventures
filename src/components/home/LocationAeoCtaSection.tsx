@@ -8,7 +8,7 @@ export function LocationAeoCtaSection() {
     <section className="relative overflow-hidden bg-charcoal py-24 text-ivory sm:py-32 sh-topo-dark">
       <div className="relative mx-auto max-w-[1440px] px-5 text-center sm:px-8 lg:px-12">
         <span className="font-mono text-xs font-bold uppercase tracking-[0.25em] text-sand">
-          Near Sambala Farms · Palghar · Maharashtra
+          Near Shambhala Farms · Palghar · Maharashtra
         </span>
         <SplitTextReveal
           text="Spend the Day Outdoors in Palghar."

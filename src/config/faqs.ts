@@ -20,7 +20,7 @@ export const allFaqs: FAQItem[] = [
     category: "General",
     question: "What is Shambhala Adventures?",
     answer:
-      "Shambhala Adventures is an outdoor recreation ground near Sambala Farms in Palghar, Maharashtra. It brings together four activities (Paintball Arena, Target Shooting, Archery, and a Cricket Practice Machine) along with a Café and Garden seating area.",
+      "Shambhala Adventures is an outdoor recreation ground near Shambhala Farms in Palghar, Maharashtra. It brings together four activities (Paintball Arena, Target Shooting, Archery, and a Cricket Practice Machine) along with a Café and Garden seating area.",
   },
   {
     id: "activities-available-phase1",
@@ -55,7 +55,7 @@ export const allFaqs: FAQItem[] = [
     category: "Location",
     question: "Where is Shambhala Adventures located?",
     answer:
-      "We are located near Sambala Farms in Palghar, Maharashtra, within an easy weekend drive from Palghar, Boisar, Vasai-Virar, Thane, and Mumbai.",
+      "We are located near Shambhala Farms in Palghar, Maharashtra, within an easy weekend drive from Palghar, Boisar, Vasai-Virar, Thane, and Mumbai.",
   },
   {
     id: "directions-and-hours",

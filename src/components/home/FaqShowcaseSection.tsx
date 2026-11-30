@@ -46,7 +46,7 @@ const showcaseFaqs = [
     id: "location-and-timings",
     question: "Where are you located and how do timings work?",
     answer:
-      "We are located near Sambala Farms in Palghar, Maharashtra — an easy drive from Palghar, Boisar, Vasai-Virar, Thane, and Mumbai. Exact pin directions and available slot timings are shared on WhatsApp at +91 87664 43764 upon enquiry.",
+      "We are located near Shambhala Farms in Palghar, Maharashtra — an easy drive from Palghar, Boisar, Vasai-Virar, Thane, and Mumbai. Exact pin directions and available slot timings are shared on WhatsApp at +91 87664 43764 upon enquiry.",
   },
 ];
 

@@ -9,7 +9,7 @@ import { VisitActionButtons } from "@/components/ui/VisitActionButtons";
 export const metadata = buildPageMetadata({
   title: "Plan Your Visit & Booking Enquiry | Shambhala Adventures Palghar",
   description:
-    "Enquire online or connect with Shambhala Adventures near Sambala Farms, Palghar for Paintball, Target Shooting, Archery, Cricket Practice, and group outings.",
+    "Enquire online or connect with Shambhala Adventures near Shambhala Farms, Palghar for Paintball, Target Shooting, Archery, Cricket Practice, and group outings.",
   path: "/contact",
 });
 

@@ -68,7 +68,7 @@ export function buildLocalBusinessSchema() {
     "@id": `${siteConfig.domain}/#destination`,
     name: siteConfig.brandName,
     description:
-      "Shambhala Adventures is an outdoor adventure and recreational destination near Sambala Farms, Palghar, Maharashtra, offering Paintball Arena, Target Shooting, Archery, Cricket Practice Machine, and a Café & Garden relaxation space.",
+      "Shambhala Adventures is an outdoor adventure and recreational destination near Shambhala Farms, Palghar, Maharashtra, offering Paintball Arena, Target Shooting, Archery, Cricket Practice Machine, and a Café & Garden relaxation space.",
     url: siteConfig.domain,
     image: `${siteConfig.domain}/images/hero-adventure.jpg`,
     slogan: siteConfig.tagline,

@@ -11,7 +11,7 @@ import { ImageMaskReveal } from "@/components/motion/GsapEngine";
 export const metadata = buildPageMetadata({
   title: "About Shambhala Adventures | Outdoor Adventure Culture in Palghar",
   description:
-    "Discover the vision, philosophy, and outdoor adventure culture behind Shambhala Adventures near Sambala Farms, Palghar, Maharashtra.",
+    "Discover the vision, philosophy, and outdoor adventure culture behind Shambhala Adventures near Shambhala Farms, Palghar, Maharashtra.",
   path: "/about",
   image: "/images/shambhala-grounds.jpg",
 });
@@ -45,7 +45,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Our Story"
         title="More Than a Game. It's an Adventure."
-        description="Shambhala Adventures is an outdoor recreation destination near Sambala Farms, Palghar, giving visitors from Mumbai, Thane, and Palghar a green place to play together."
+        description="Shambhala Adventures is an outdoor recreation destination near Shambhala Farms, Palghar, giving visitors from Mumbai, Thane, and Palghar a green place to play together."
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "About Shambhala", path: "/about" },

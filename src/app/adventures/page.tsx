@@ -21,7 +21,7 @@ export default function AdventuresOverviewPage() {
       <PageHero
         eyebrow="Activity Lineup"
         title="Four Arenas. Open Grounds."
-        description="Every activity at Shambhala Adventures is built outdoors near Sambala Farms, Palghar, bringing team paintball, target sports, and cricket practice into one compound."
+        description="Every activity at Shambhala Adventures is built outdoors near Shambhala Farms, Palghar, bringing team paintball, target sports, and cricket practice into one compound."
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "Adventures", path: "/adventures" },

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     template: "%s | Shambhala Adventures",
   },
   description:
-    "Shambhala Adventures near Sambala Farms, Palghar, Maharashtra. Outdoor Paintball Arena, Target Shooting, Archery, Cricket Practice Machine, and a Café & Garden for groups from Palghar, Thane, and Mumbai.",
+    "Shambhala Adventures near Shambhala Farms, Palghar, Maharashtra. Outdoor Paintball Arena, Target Shooting, Archery, Cricket Practice Machine, and a Café & Garden for groups from Palghar, Thane, and Mumbai.",
   openGraph: {
     type: "website",
     locale: "en_IN",

@@ -10,7 +10,7 @@ import { ActivityGallery } from "@/components/adventures/ActivityGallery";
 export const metadata = buildPageMetadata({
   title: "Café & Garden Outdoor Relaxation | Shambhala Adventures Palghar",
   description:
-    "Take a break between outdoor games at the Shambhala Adventures Café & Garden near Sambala Farms, Palghar, with open-air seating, snacks, and cold drinks.",
+    "Take a break between outdoor games at the Shambhala Adventures Café & Garden near Shambhala Farms, Palghar, with open-air seating, snacks, and cold drinks.",
   path: "/cafe-garden",
   image: "/images/cafe-garden.jpg",
 });
@@ -83,7 +83,7 @@ export default function CafeGardenPage() {
                       Green Palghar Surroundings
                     </h3>
                     <p className="text-xs text-olive/80 mt-1">
-                      Shaded by trees near Sambala Farms away from city traffic.
+                      Shaded by trees near Shambhala Farms away from city traffic.
                     </p>
                   </div>
                 </div>
