@@ -2,12 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Crosshair } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Crosshair } from "lucide-react";
 import { phase1Activities } from "@/config/activities";
 import { SplitTextReveal } from "@/components/motion/GsapEngine";
+import { useComingSoonModal } from "@/components/ui/ComingSoonModalContext";
 
 export function ExploreAdventuresSection() {
   const [activeSlug, setActiveSlug] = useState<string>(phase1Activities[0].slug);
+  const { openComingSoon } = useComingSoonModal();
   const activeActivity =
     phase1Activities.find((a) => a.slug === activeSlug) ?? phase1Activities[0];
 
@@ -20,9 +22,15 @@ export function ExploreAdventuresSection() {
         {/* Section Header */}
         <div className="flex flex-col gap-6 border-b border-sand/20 pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-orange">
-              Outdoor Arenas
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-orange">
+                Outdoor Arenas
+              </span>
+              <span className="inline-flex items-center gap-1.5 border border-orange/45 bg-orange/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-orange">
+                <AlertTriangle className="h-3 w-3 animate-pulse" />
+                Coming Soon · Under Construction
+              </span>
+            </div>
             <SplitTextReveal
               text="Four Arenas in One Location."
               as="h2"
@@ -32,15 +40,30 @@ export function ExploreAdventuresSection() {
           <div className="max-w-md space-y-3">
             <p className="text-sm leading-relaxed text-ivory/75">
               Play team paintball across wooden cover or test your focus at target shooting,
-              archery, and bowling-machine cricket, all supervised on-site.
+              archery, and bowling-machine cricket — launching soon in Palghar.
             </p>
-            <Link
-              href="/adventures"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-sand hover:text-orange transition-colors"
-            >
-              See All Activities
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() =>
+                  openComingSoon({
+                    activity: "All Coming Soon Arenas",
+                    source: "explore_adventures_header",
+                  })
+                }
+                className="inline-flex items-center gap-2 bg-orange px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-charcoal hover:bg-orange-bright transition-colors cursor-pointer"
+              >
+                Enquire Now
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+              <Link
+                href="/adventures"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-sand hover:text-orange transition-colors"
+              >
+                See All Activities
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -82,17 +105,23 @@ export function ExploreAdventuresSection() {
                       </div>
                     </button>
 
-                    <Link
-                      href={`/adventures/${activity.slug}`}
-                      aria-label={`Explore ${activity.name}`}
-                      className={`mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center border transition-all ${
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openComingSoon({
+                          activity: activity.name,
+                          source: `explore_row_arrow_${activity.slug}`,
+                        })
+                      }
+                      aria-label={`Enquire about ${activity.name}`}
+                      className={`mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center border transition-all cursor-pointer ${
                         isActive
                           ? "border-orange bg-orange text-charcoal"
                           : "border-sand/25 text-ivory hover:border-orange hover:text-orange"
                       }`}
                     >
                       <ArrowUpRight className="h-5 w-5" />
-                    </Link>
+                    </button>
                   </div>
 
                   {/* Mobile Preview Image + Always-Clear Info */}
@@ -116,16 +145,35 @@ export function ExploreAdventuresSection() {
                     </div>
 
                     {/* Mobile Inline Blank Grey Preview */}
-                    <Link
-                      href={`/adventures/${activity.slug}`}
-                      aria-label={`Explore ${activity.name}`}
-                      className="relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-[#D8D8D3] lg:hidden"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openComingSoon({
+                          activity: activity.name,
+                          source: `explore_mobile_preview_${activity.slug}`,
+                        })
+                      }
+                      aria-label={`Enquire about ${activity.name}`}
+                      className="relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-[#D8D8D3] lg:hidden cursor-pointer"
                     />
 
-                    <div className="pt-1">
+                    <div className="flex flex-wrap items-center gap-4 pt-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openComingSoon({
+                            activity: activity.name,
+                            source: `explore_item_enquire_${activity.slug}`,
+                          })
+                        }
+                        className="inline-flex items-center gap-2 bg-orange px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-charcoal hover:bg-orange-bright transition-colors cursor-pointer"
+                      >
+                        Enquire Now
+                        <ArrowUpRight className="h-4 w-4" />
+                      </button>
                       <Link
                         href={`/adventures/${activity.slug}`}
-                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-orange hover:text-ivory transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-sand hover:text-orange transition-colors"
                       >
                         Explore {activity.shortTitle}
                         <ArrowUpRight className="h-4 w-4" />
@@ -139,15 +187,25 @@ export function ExploreAdventuresSection() {
 
           {/* Desktop Sticky Dynamic Stage */}
           <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-28">
-            <Link
-              href={`/adventures/${activeActivity.slug}`}
-              data-cursor="EXPLORE"
-              className="group relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-[#D8D8D3]"
+            <button
+              type="button"
+              onClick={() =>
+                openComingSoon({
+                  activity: activeActivity.name,
+                  source: `explore_stage_${activeActivity.slug}`,
+                })
+              }
+              data-cursor="ENQUIRE"
+              className="group relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-[#D8D8D3] text-left cursor-pointer"
             >
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/25 to-transparent"
               />
+              <div className="absolute top-5 left-5 inline-flex items-center gap-1.5 border border-orange/50 bg-charcoal/85 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-orange">
+                <AlertTriangle className="h-3 w-3 animate-pulse" />
+                Coming Soon
+              </div>
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-7">
                 <div>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-orange">
@@ -158,12 +216,12 @@ export function ExploreAdventuresSection() {
                     {activeActivity.tagline}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 bg-orange px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal">
-                  Details
+                <span className="inline-flex items-center gap-1.5 bg-orange px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal transition-colors group-hover:bg-orange-bright">
+                  Enquire Now
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
-            </Link>
+            </button>
             <p className="mt-2.5 font-mono text-[11px] text-sand/65">
               {activeActivity.heroImage.caption}
             </p>

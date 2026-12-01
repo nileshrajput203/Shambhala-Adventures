@@ -9,6 +9,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { ActivityGallery } from "@/components/adventures/ActivityGallery";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { VisitActionButtons } from "@/components/ui/VisitActionButtons";
+import { EnquireTriggerButton } from "@/components/ui/EnquireTriggerButton";
 
 export function generateStaticParams() {
   return phase1Activities.map((activity) => ({
@@ -63,13 +64,14 @@ export default async function ActivityDetailPage({
         image={activity.heroImage}
       >
         <div className="flex flex-wrap gap-4">
-          <Link
-            href={`/contact?activity=${activity.slug}`}
+          <EnquireTriggerButton
+            activity={activity.name}
+            source={`adventure_hero_${activity.slug}`}
             className="inline-flex items-center gap-2 bg-orange px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-charcoal hover:bg-orange-bright transition-colors"
           >
-            Enquire About {activity.shortTitle}
+            Enquire Now
             <ArrowUpRight className="h-4 w-4" />
-          </Link>
+          </EnquireTriggerButton>
           <a
             href="#safety-equipment"
             className="inline-flex items-center gap-2 border border-sand/35 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-ivory hover:border-orange hover:text-orange transition-colors"
@@ -225,13 +227,14 @@ export default async function ActivityDetailPage({
             </div>
 
             <div className="space-y-4">
-              <Link
-                href={`/contact?activity=${activity.slug}`}
+              <EnquireTriggerButton
+                activity={activity.name}
+                source={`adventure_footer_cta_${activity.slug}`}
                 className="inline-flex w-full items-center justify-center gap-2 bg-orange py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-charcoal hover:bg-orange-bright transition-colors"
               >
-                Submit {activity.shortTitle} Enquiry
+                Enquire Now
                 <ArrowUpRight className="h-4 w-4" />
-              </Link>
+              </EnquireTriggerButton>
               <VisitActionButtons
                 variant="compact"
                 message={`Hi Shambhala Adventures, I would like to enquire about ${activity.name} in Palghar.`}

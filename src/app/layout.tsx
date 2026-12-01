@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingSocialActions } from "@/components/layout/FloatingSocialActions";
 import { Preloader } from "@/components/layout/Preloader";
+import { ComingSoonModalProvider } from "@/components/ui/ComingSoonModalContext";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { AnalyticsScript } from "@/components/seo/AnalyticsScript";
 import { buildLocalBusinessSchema } from "@/lib/seo";
@@ -68,21 +69,23 @@ export default function RootLayout({
         <AnalyticsScript />
         <StructuredData data={buildLocalBusinessSchema()} />
         <Preloader />
-        <SmoothScrolling>
-          <CustomCursor />
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-orange focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-charcoal"
-          >
-            Skip to main content
-          </a>
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <FloatingSocialActions />
-        </SmoothScrolling>
+        <ComingSoonModalProvider>
+          <SmoothScrolling>
+            <CustomCursor />
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-orange focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-charcoal"
+            >
+              Skip to main content
+            </a>
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <FloatingSocialActions />
+          </SmoothScrolling>
+        </ComingSoonModalProvider>
       </body>
     </html>
   );

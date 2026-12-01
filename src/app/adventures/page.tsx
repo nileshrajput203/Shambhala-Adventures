@@ -6,6 +6,7 @@ import { phase1Activities, cafeGardenData } from "@/config/activities";
 import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { ImageMaskReveal } from "@/components/motion/GsapEngine";
+import { EnquireTriggerButton } from "@/components/ui/EnquireTriggerButton";
 import { mediaAssets } from "@/config/media";
 
 export const metadata = buildPageMetadata({
@@ -110,12 +111,13 @@ export default function AdventuresOverviewPage() {
                       Explore {activity.shortTitle}
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
-                    <Link
-                      href={`/contact?activity=${activity.slug}`}
+                    <EnquireTriggerButton
+                      activity={activity.name}
+                      source={`adventures_overview_${activity.slug}`}
                       className="inline-flex items-center gap-2 border border-olive/30 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-charcoal hover:border-orange hover:text-orange transition-colors"
                     >
                       Enquire Now
-                    </Link>
+                    </EnquireTriggerButton>
                   </div>
                 </div>
               </article>

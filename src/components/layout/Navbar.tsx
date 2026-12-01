@@ -9,6 +9,7 @@ import { ShambhalaLogo } from "@/components/brand/ShambhalaLogo";
 import { phase1Activities } from "@/config/activities";
 import { siteConfig } from "@/config/site";
 import { MagneticButton, usePrefersReducedMotion } from "@/components/motion/GsapEngine";
+import { useComingSoonModal } from "@/components/ui/ComingSoonModalContext";
 
 const primaryLinks = [
   { label: "Home", href: "/" },
@@ -27,6 +28,7 @@ export function Navbar() {
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const { openComingSoon } = useComingSoonModal();
 
   const adventuresOpen = dropdownPath === pathname;
   const mobileOpen = mobilePath === pathname;
@@ -220,13 +222,14 @@ export function Navbar() {
 
             <div className="hidden lg:block shrink-0">
               <MagneticButton>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap bg-orange px-3.5 xl:px-5 py-2.5 text-[11px] xl:text-xs font-bold uppercase tracking-[0.12em] xl:tracking-[0.14em] text-charcoal transition-colors hover:bg-orange-bright"
+                <button
+                  type="button"
+                  onClick={() => openComingSoon({ source: "navbar_desktop" })}
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap bg-orange px-3.5 xl:px-5 py-2.5 text-[11px] xl:text-xs font-bold uppercase tracking-[0.12em] xl:tracking-[0.14em] text-charcoal transition-colors hover:bg-orange-bright cursor-pointer"
                 >
-                  Plan Your Visit
+                  Enquire Now
                   <ArrowUpRight className="h-4 w-4" />
-                </Link>
+                </button>
               </MagneticButton>
             </div>
 
@@ -339,13 +342,17 @@ export function Navbar() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
               <span>{siteConfig.location.fullAddress}</span>
             </div>
-            <Link
-              href="/contact"
-              className="flex w-full items-center justify-center gap-2 bg-orange py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-charcoal"
+            <button
+              type="button"
+              onClick={() => {
+                setMobilePath(null);
+                openComingSoon({ source: "navbar_mobile" });
+              }}
+              className="flex w-full items-center justify-center gap-2 bg-orange py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-charcoal cursor-pointer"
             >
-              Plan Your Visit
+              Enquire Now
               <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            </button>
           </div>
         </div>
       )}

@@ -152,3 +152,41 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes sh-caution-blink {
+  0% { opacity: 0; }
+  12% { opacity: 0.72; }
+  22% { opacity: 0.14; }
+  36% { opacity: 0.88; }
+  48% { opacity: 0.18; }
+  64% { opacity: 0.94; }
+  78% { opacity: 0.28; }
+  100% { opacity: 1; }
+}
+
+@keyframes sh-caution-flash {
+  0% { opacity: 0; }
+  18% { opacity: 0.42; }
+  32% { opacity: 0.06; }
+  50% { opacity: 0.34; }
+  68% { opacity: 0.08; }
+  100% { opacity: 0; }
+}
+
+.animate-sh-caution-blink {
+  animation: sh-caution-blink 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sh-caution-flash {
+  animation: sh-caution-flash 0.65s ease-out forwards;
+}
+
+.sh-hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 124, 0, 0.9) 0px,
+    rgba(245, 124, 0, 0.9) 10px,
+    rgba(11, 11, 11, 0.95) 10px,
+    rgba(11, 11, 11, 0.95) 20px
+  );
+}
