@@ -456,27 +456,50 @@ export function NightToDaySection() {
 
       const root = sectionRef.current;
       const clock = { minutes: 315 };
+      const media = gsap.matchMedia();
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: "+=2100",
-          pin: true,
-          scrub: 1,
-          anticipatePin: 1,
-          refreshPriority: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            // Tear opens straight from the middle the moment the rising sun hits center (0.44 -> 0.84)
-            const nextProg = clamp01((self.progress - 0.44) / 0.4);
-            if (Math.abs(nextProg - tearStateRef.current.prog) > 0.0005) {
-              tearStateRef.current.prog = nextProg;
-              scheduleDraw();
-            }
-          },
-        },
-      });
+      const buildNightToDay = (isDesktop: boolean) => {
+        const tl = gsap.timeline(
+          isDesktop
+            ? {
+                scrollTrigger: {
+                  trigger: root,
+                  start: "top top",
+                  end: "+=2100",
+                  pin: true,
+                  scrub: 1,
+                  anticipatePin: 1,
+                  refreshPriority: 1,
+                  invalidateOnRefresh: true,
+                  onUpdate: (self) => {
+                    // Tear opens straight from the middle the moment the rising sun hits center (0.44 -> 0.84)
+                    const nextProg = clamp01((self.progress - 0.44) / 0.4);
+                    if (Math.abs(nextProg - tearStateRef.current.prog) > 0.0005) {
+                      tearStateRef.current.prog = nextProg;
+                      scheduleDraw();
+                    }
+                  },
+                },
+              }
+            : {
+                scrollTrigger: {
+                  trigger: root,
+                  start: "top 75%",
+                  once: true,
+                },
+                onUpdate: () => {
+                  const nextProg = clamp01((tl.progress() - 0.44) / 0.4);
+                  if (Math.abs(nextProg - tearStateRef.current.prog) > 0.0005) {
+                    tearStateRef.current.prog = nextProg;
+                    scheduleDraw();
+                  }
+                },
+              }
+        );
+
+        if (!isDesktop) {
+          tl.timeScale(0.62);
+        }
 
       // Phase 1: Night sky fades & moon sets cleanly
       tl.to("[data-sky-twilight]", { opacity: 1, duration: 0.28, ease: "power1.inOut" }, 0)
@@ -572,6 +595,10 @@ export function NightToDaySection() {
           },
           0.4
         );
+      };
+
+      media.add("(min-width: 1024px)", () => buildNightToDay(true));
+      media.add("(max-width: 1023px)", () => buildNightToDay(false));
 
       // Continuous living micro-motion for the hand & each individual gripping finger
       gsap.to("[data-hand-float]", {
@@ -617,6 +644,7 @@ export function NightToDaySection() {
           ease: "power3.out",
         });
       }
+      return () => media.revert();
     },
     { scope: sectionRef, dependencies: [reducedMotion, scheduleDraw] }
   );

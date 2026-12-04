@@ -28,9 +28,25 @@ export function usePrefersReducedMotion(): boolean {
   );
 }
 
+const subscribeDesktop = (callback: () => void) => {
+  const mq = window.matchMedia("(min-width: 1024px)");
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+};
+
+const getDesktopSnapshot = () =>
+  window.matchMedia("(min-width: 1024px)").matches;
+
+const getServerDesktopSnapshot = () => true;
+
 export function SmoothScrolling({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<LenisRef>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getServerDesktopSnapshot
+  );
   const pathname = usePathname();
 
   useEffect(() => {
@@ -52,7 +68,7 @@ export function SmoothScrolling({ children }: { children: React.ReactNode }) {
   }, [pathname, reducedMotion]);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (reducedMotion || !isDesktop) return;
 
     const update = (time: number) => {
       lenisRef.current?.lenis?.raf(time * 1000);
@@ -69,9 +85,9 @@ export function SmoothScrolling({ children }: { children: React.ReactNode }) {
       window.clearTimeout(refreshId);
       gsap.ticker.remove(update);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, isDesktop]);
 
-  if (reducedMotion) {
+  if (reducedMotion || !isDesktop) {
     return <>{children}</>;
   }
 

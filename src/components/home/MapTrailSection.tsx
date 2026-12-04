@@ -324,8 +324,63 @@ export function MapTrailSection() {
         });
       };
 
+      const buildMobileOneShot = () => {
+        const curVw = window.innerWidth;
+        const curVh = window.innerHeight;
+        const fitZoom = Math.min((curVw * 0.92) / BOARD_W, (curVh * 0.72) / BOARD_H);
+
+        gsap.set(world, {
+          x: (curVw - BOARD_W * fitZoom) / 2,
+          y: (curVh - BOARD_H * fitZoom) / 2,
+          scale: fitZoom,
+        });
+        gsap.set(tiltWrap, { rotation: 0 });
+        gsap.set(stopEls, { opacity: 0, y: 24, scale: 0.94 });
+        gsap.set(pinEls, { scale: 0 });
+        gsap.set([...roadGlows, ...roadBases, ...roadCores], { drawSVG: "0%" });
+        if (traveller) gsap.set(traveller, { autoAlpha: 0 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 78%",
+            once: true,
+          },
+        });
+
+        tl.to(stopEls, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power3.out",
+        })
+          .to(
+            pinEls,
+            {
+              scale: 1,
+              duration: 0.4,
+              stagger: 0.1,
+              ease: "back.out(2)",
+            },
+            "<0.15"
+          )
+          .to(
+            [...roadGlows, ...roadBases, ...roadCores],
+            {
+              drawSVG: "100%",
+              duration: 0.9,
+              stagger: 0.08,
+              ease: "power2.inOut",
+            },
+            "<0.1"
+          )
+          .call(() => setActiveStop(BOARD_NODES.length));
+      };
+
       mm.add("(min-width: 1024px)", () => buildTimeline(true));
-      mm.add("(max-width: 1023px)", () => buildTimeline(false));
+      mm.add("(max-width: 1023px)", () => buildMobileOneShot());
 
       return () => mm.revert();
     },

@@ -218,7 +218,9 @@ export function ExperienceShowcaseSection() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
       gsap.fromTo(
         cards,
         {
@@ -247,9 +249,29 @@ export function ExperienceShowcaseSection() {
           },
         }
       );
-    }, grid);
+    });
 
-    return () => ctx.revert();
+    mm.add("(max-width: 1023px)", () => {
+      gsap.fromTo(
+        cards,
+        { y: 28, opacity: 0, scale: 0.94 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: grid,
+            start: "top 86%",
+            once: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
   }, [reducedMotion]);
 
   // GSAP subtle spring lift on the active card
