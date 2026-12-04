@@ -274,12 +274,19 @@ export function OutdoorExperiencesLettraTitle() {
         text.mesh.rotation.y = currentTilt.y;
 
         renderer.render(scene, camera);
-        // Render one initial frame, then animate only while in viewport
-      renderer.render(scene, camera);
+        if (!cancelled && inViewport) {
+          rafId = requestAnimationFrame(tick);
+        }
       };
 
-      // Render one initial frame, then animate only while in viewport
+      // Render one initial frame, then animate while in viewport
       renderer.render(scene, camera);
+      if (container.getBoundingClientRect().top < window.innerHeight) {
+        inViewport = true;
+        isVisible = true;
+        revealStartedAt = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
 
       cleanupFn = () => {
         cancelAnimationFrame(rafId);

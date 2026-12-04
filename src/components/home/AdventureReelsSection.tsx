@@ -6,6 +6,7 @@ import { ArrowUpRight, Film, Volume2, VolumeX } from "lucide-react";
 import { reelsCollection } from "@/config/media";
 import { SplitTextReveal, usePrefersReducedMotion } from "@/components/motion/GsapEngine";
 import { useComingSoonModal } from "@/components/ui/ComingSoonModalContext";
+import { AutoPlayVideo } from "@/components/ui/AutoPlayVideo";
 
 const DISPLAY_REELS = reelsCollection.slice(0, 5);
 
@@ -62,14 +63,12 @@ export function AdventureReelsSection() {
                       : "border border-charcoal/15 shadow-lg"
                   }`}
                 >
-                  <video
+                  <AutoPlayVideo
                     src={reel.videoSrc}
                     autoPlay={!reducedMotion}
-                    loop
                     muted={isMuted}
-                    playsInline
                     preload="metadata"
-                    aria-label={reel.title}
+                    ariaLabel={reel.title}
                     className="h-full w-full object-cover"
                   />
 
@@ -106,16 +105,16 @@ export function AdventureReelsSection() {
                     : "shadow-lg"
                 }`}
               >
-                {/* Ambient refracted colour blobs behind glass pane */}
+                {/* Ambient refracted colour blobs behind glass pane (desktop GPU only) */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -top-10 ${
+                  className={`pointer-events-none absolute -top-10 hidden md:block ${
                     idx % 2 === 0 ? "-left-10" : "-right-10"
                   } h-40 w-40 rounded-full bg-orange/25 blur-3xl transition-transform duration-700 group-hover:scale-125`}
                 />
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -bottom-12 ${
+                  className={`pointer-events-none absolute -bottom-12 hidden md:block ${
                     idx % 2 === 0 ? "-right-8" : "-left-8"
                   } h-44 w-44 rounded-full bg-olive/70 blur-3xl`}
                 />

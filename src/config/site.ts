@@ -57,7 +57,7 @@ export const siteConfig: SiteConfig = {
   shortName: "Shambhala",
   tagline: "More Than a Game. It's an Adventure.",
   subTagline: "Outdoor Paintball, Archery, Target Shooting & Cricket in Palghar.",
-  domain: cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://shambhalaadventures.com",
+  domain: cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://shambhala-adventures.com",
   location: {
     landmark: "Near Shambhala Farms",
     city: "Palghar",

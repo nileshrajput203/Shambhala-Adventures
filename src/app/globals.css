@@ -190,3 +190,24 @@ body {
     rgba(11, 11, 11, 0.95) 20px
   );
 }
+
+/* Never show native OS/WebKit play button overlay on autoplay background videos */
+video[data-autoplay-bg-video]::-webkit-media-controls,
+video[data-autoplay-bg-video]::-webkit-media-controls-enclosure,
+video[data-autoplay-bg-video]::-webkit-media-controls-panel,
+video[data-autoplay-bg-video]::-webkit-media-controls-play-button,
+video[data-autoplay-bg-video]::-webkit-media-controls-start-playback-button,
+video[data-autoplay-bg-video]::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Trim expensive SVG noise/grain paint filters on mobile GPUs without touching desktop */
+@media (max-width: 767px) {
+  .sh-noise,
+  .sh-grain {
+    background-image: none;
+  }
+}

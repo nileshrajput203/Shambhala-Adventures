@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { heroVideoConfig } from "@/config/media";
 import { usePrefersReducedMotion } from "@/components/motion/GsapEngine";
+import { AutoPlayVideo } from "@/components/ui/AutoPlayVideo";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -59,20 +60,13 @@ export function HeroSection() {
         ref={videoWrapRef}
         className="absolute inset-0 z-0 will-change-transform"
       >
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+        <AutoPlayVideo
+          src={heroVideoConfig.src}
           poster={heroVideoConfig.poster}
+          preload="auto"
+          ariaLabel="Shambhala Adventures outdoor arenas preview"
           className="h-full w-full object-cover object-center"
-        >
-          <source
-            src={heroVideoConfig.src}
-            type={heroVideoConfig.src.endsWith(".mp4") ? "video/mp4" : "video/webm"}
-          />
-        </video>
+        />
       </div>
 
       {/* Subtle film grain texture over hero */}
