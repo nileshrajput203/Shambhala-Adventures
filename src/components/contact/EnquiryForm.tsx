@@ -93,10 +93,28 @@ export function EnquiryForm() {
     if (!validateClient()) return;
 
     setSubmitting(true);
+
+    const formattedSummary = [
+      `Shambhala Adventures — Visit Enquiry`,
+      `Name: ${fullName.trim()}`,
+      `Phone: ${phone.trim()}`,
+      email.trim() ? `Email: ${email.trim()}` : null,
+      `Preferred Date: ${visitDate}`,
+      `Visitors: ${visitors}`,
+      `Visit Type: ${visitType}`,
+      `Activities: ${selectedActivities.join(", ")}`,
+      message.trim() ? `Message: ${message.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const waUrl = getWhatsAppUrl(formattedSummary);
+
     try {
-      const response = await fetch("/api/enquiry", {
+      void fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        keepalive: true,
         body: JSON.stringify({
           fullName,
           phone,
@@ -108,45 +126,16 @@ export function EnquiryForm() {
           message,
           website,
         }),
-      });
-
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        if (data.errors) setErrors(data.errors);
-        setServerError(data.error ?? "Please review the highlighted fields.");
-        return;
-      }
-
-      const formattedSummary = [
-        `Shambhala Adventures — Visit Enquiry`,
-        `Name: ${fullName}`,
-        `Phone: ${phone}`,
-        email ? `Email: ${email}` : null,
-        `Preferred Date: ${visitDate}`,
-        `Visitors: ${visitors}`,
-        `Visit Type: ${visitType}`,
-        `Activities: ${selectedActivities.join(", ")}`,
-        message ? `Message: ${message}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      const waUrl = getWhatsAppUrl(formattedSummary);
-      if (waUrl && typeof window !== "undefined") {
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-      }
+      }).catch(() => null);
 
       setResult({
-        mode: data.mode,
-        notice: data.notice,
+        mode: "placeholder",
+        notice: "Redirecting to WhatsApp with your enquiry details...",
         formattedSummary,
       });
 
-      if (data.mode === "delivered") {
-        setFullName("");
-        setPhone("");
-        setEmail("");
-        setMessage("");
+      if (waUrl && typeof window !== "undefined") {
+        window.location.assign(waUrl);
       }
     } catch {
       setServerError("Network error while validating enquiry. Please try again.");

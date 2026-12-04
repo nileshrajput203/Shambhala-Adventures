@@ -204,10 +204,22 @@ export function ComingSoonModalProvider({ children }: { children: React.ReactNod
 
     setErrors({});
     setSubmitting(true);
+
+    const waMessage = [
+      `Hi Shambhala Adventures! Please notify me as soon as ${activity} opens.`,
+      `Name: ${fullName.trim()}`,
+      `Phone / WhatsApp: ${phone.trim()}`,
+      email.trim() ? `Email: ${email.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const waUrl = getWhatsAppUrl(waMessage);
+
     try {
-      const response = await fetch("/api/notify", {
+      void fetch("/api/notify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        keepalive: true,
         body: JSON.stringify({
           eventType: "notify_signup",
           fullName,
@@ -217,13 +229,7 @@ export function ComingSoonModalProvider({ children }: { children: React.ReactNod
           source: triggerSource,
           website,
         }),
-      });
-      const data = await response.json();
-      if (!response.ok || !data.ok) {
-        if (data.errors) setErrors(data.errors);
-        setServerError(data.error ?? "Please check your details and try again.");
-        return;
-      }
+      }).catch(() => null);
 
       if (typeof window !== "undefined") {
         const w = window as unknown as {
@@ -237,20 +243,10 @@ export function ComingSoonModalProvider({ children }: { children: React.ReactNod
         }
       }
 
-      const waMessage = [
-        `Hi Shambhala Adventures! Please notify me as soon as ${activity} opens.`,
-        `Name: ${fullName.trim()}`,
-        `Phone / WhatsApp: ${phone.trim()}`,
-        email.trim() ? `Email: ${email.trim()}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n");
-      const waUrl = getWhatsAppUrl(waMessage);
-      if (waUrl && typeof window !== "undefined") {
-        window.open(waUrl, "_blank", "noopener,noreferrer");
-      }
-
       setSubmitted(true);
+      if (waUrl && typeof window !== "undefined") {
+        window.location.assign(waUrl);
+      }
     } catch {
       setServerError("Network error. Please try again or reach us on WhatsApp.");
     } finally {
