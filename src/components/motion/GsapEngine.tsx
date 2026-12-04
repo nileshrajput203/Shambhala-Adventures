@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { ReactLenis, type LenisRef } from "lenis/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -30,6 +31,25 @@ export function usePrefersReducedMotion(): boolean {
 export function SmoothScrolling({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<LenisRef>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash) return;
+
+    const scrollTop = () => {
+      lenisRef.current?.lenis?.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    };
+
+    scrollTop();
+    const rafId = window.requestAnimationFrame(() => {
+      scrollTop();
+      ScrollTrigger.refresh();
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pathname, reducedMotion]);
 
   useEffect(() => {
     if (reducedMotion) return;

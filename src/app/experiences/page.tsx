@@ -12,7 +12,7 @@ export const metadata = buildPageMetadata({
   description:
     "Host friends' outings, family visits, college trips, corporate team-building days, and birthday celebrations at Shambhala Adventures near Shambhala Farms, Palghar.",
   path: "/experiences",
-  image: "/images/group-experience.jpg",
+  image: "/images/archery-poster.jpg",
 });
 
 const groupProfiles = [
@@ -145,7 +145,8 @@ export default function ExperiencesPage() {
 
       <section className="bg-charcoal py-16 text-ivory sh-tactical-grid">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6 relative aspect-[16/10] overflow-hidden border border-sand/20">
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-[440px] overflow-hidden border border-sand/20">
             <Image
               src={mediaAssets.paintballArena.src}
               alt={mediaAssets.paintballArena.alt}
@@ -153,6 +154,7 @@ export default function ExperiencesPage() {
               sizes="(max-width: 1024px) 100vw, 48vw"
               className="object-cover"
             />
+            </div>
           </div>
           <div className="lg:col-span-6 space-y-5">
             <span className="font-mono text-xs uppercase tracking-[0.2em] text-orange">

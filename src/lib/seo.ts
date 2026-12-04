@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { phase1Activities } from "@/config/activities";
+import { phase1Activities, type ActivityItem } from "@/config/activities";
 
 export function buildPageMetadata({
   title,
   description,
   path,
-  image = "/images/hero-adventure.jpg",
+  image = "/images/paintball-poster.jpg",
   keywords = [],
 }: {
   title: string;
@@ -36,6 +36,16 @@ export function buildPageMetadata({
     alternates: {
       canonical,
     },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     openGraph: {
       title,
       description,
@@ -46,8 +56,6 @@ export function buildPageMetadata({
       images: [
         {
           url: `${siteConfig.domain}${image}`,
-          width: 1200,
-          height: 630,
           alt: `${title} — ${siteConfig.brandName}`,
         },
       ],
@@ -70,7 +78,7 @@ export function buildLocalBusinessSchema() {
     description:
       "Shambhala Adventures is an outdoor adventure and recreational destination near Shambhala Farms, Palghar, Maharashtra, offering Paintball Arena, Target Shooting, Archery, Cricket Practice Machine, and a Café & Garden relaxation space.",
     url: siteConfig.domain,
-    image: `${siteConfig.domain}/images/hero-adventure.jpg`,
+    image: `${siteConfig.domain}/images/paintball-poster.jpg`,
     slogan: siteConfig.tagline,
     address: {
       "@type": "PostalAddress",
@@ -114,7 +122,66 @@ export function buildLocalBusinessSchema() {
     schema.hasMap = siteConfig.location.mapsUrl;
   }
 
+  const socialProfiles = [
+    siteConfig.social.instagram,
+    siteConfig.social.facebook,
+    siteConfig.social.youtube,
+  ].filter((url): url is string => Boolean(url));
+  if (socialProfiles.length > 0) {
+    schema.sameAs = socialProfiles;
+  }
+
+  schema.potentialAction = {
+    "@type": "ReserveAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${siteConfig.domain}/contact`,
+      actionPlatform: [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform",
+      ],
+    },
+  };
+
   return schema;
+}
+
+export function buildWebSiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.domain}/#website`,
+    name: siteConfig.brandName,
+    url: siteConfig.domain,
+    inLanguage: "en-IN",
+    publisher: {
+      "@id": `${siteConfig.domain}/#destination`,
+    },
+  };
+}
+
+export function buildActivitySchema(activity: ActivityItem) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${siteConfig.domain}/adventures/${activity.slug}#service`,
+    name: activity.name,
+    serviceType: activity.shortTitle,
+    description: activity.seoDescription,
+    url: `${siteConfig.domain}/adventures/${activity.slug}`,
+    image: `${siteConfig.domain}${activity.heroImage.src}`,
+    provider: {
+      "@id": `${siteConfig.domain}/#destination`,
+    },
+    areaServed: siteConfig.location.regionServed.map((area) => ({
+      "@type": "City",
+      name: area,
+    })),
+    audience: {
+      "@type": "Audience",
+      audienceType: activity.suitableAudience.join(", "),
+    },
+  };
 }
 
 export function buildFAQSchema(items: { question: string; answer: string }[]) {

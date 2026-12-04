@@ -1,14 +1,13 @@
 import React from "react";
 import { buildFAQSchema, buildPageMetadata } from "@/lib/seo";
-import { allFaqs } from "@/config/faqs";
+import { homeShowcaseFaqs } from "@/config/faqs";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { HeroSection } from "@/components/home/HeroSection";
 import { MapTrailSection } from "@/components/home/MapTrailSection";
-import { ExploreAdventuresSection } from "@/components/home/ExploreAdventuresSection";
-import { PolaroidShowcaseSection } from "@/components/home/PolaroidShowcaseSection";
-import { ExperienceStorySection } from "@/components/home/ExperienceStorySection";
+import { NightToDaySection } from "@/components/home/NightToDaySection";
+import { ExperienceShowcaseSection } from "@/components/home/ExperienceShowcaseSection";
+import { SniperScope } from "@/components/ui/sniper-scope";
 import { AdventureReelsSection } from "@/components/home/AdventureReelsSection";
-import { GroupsAndCafeSection } from "@/components/home/GroupsAndCafeSection";
 import { FaqShowcaseSection } from "@/components/home/FaqShowcaseSection";
 import { LocationAeoCtaSection } from "@/components/home/LocationAeoCtaSection";
 
@@ -20,18 +19,15 @@ export const metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  const topFaqs = allFaqs.slice(0, 5);
-
   return (
     <>
-      <StructuredData data={buildFAQSchema(topFaqs)} />
+      <StructuredData data={buildFAQSchema(homeShowcaseFaqs)} />
       <HeroSection />
       <MapTrailSection />
-      <ExploreAdventuresSection />
-      <PolaroidShowcaseSection />
-      <ExperienceStorySection />
+      <NightToDaySection />
+      <ExperienceShowcaseSection />
+      <SniperScope />
       <AdventureReelsSection />
-      <GroupsAndCafeSection />
       <FaqShowcaseSection />
       <LocationAeoCtaSection />
     </>

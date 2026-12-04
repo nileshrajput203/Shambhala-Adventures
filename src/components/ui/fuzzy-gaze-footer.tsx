@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react"
 
 /**
  * FuzzyGazeFooter
@@ -120,15 +120,15 @@ const ASPECT = 1.5
 // #region gaze
 /** How the eyes behave. Angles in radians, sizes as fractions of the eye's diameter. */
 const GAZE = {
-  reach: (52 * Math.PI) / 180,
-  travel: 0.86,
-  falloff: 1.4,
-  pupil: 0.47,
-  lift: 0.1,
-  lid: 0.47,
-  lidOpen: 0.09,
+  reach: (54 * Math.PI) / 180,
+  travel: 0.88,
+  falloff: 1.35,
+  pupil: 0.5,
+  lift: 0.14,
+  lid: 0.34,
+  lidOpen: 0.07,
   lidDroop: 0.01,
-  ease: 0.11,
+  ease: 0.13,
 }
 
 /** Where an eye wants to look for a target dx,dy away (px) when it is d px across. Length 0..1. */
@@ -211,12 +211,23 @@ const CSS =
   ".fgf-art,.fgf-gap{--fgf-w:calc(max(100cqw,640px) * 1.006);--fgf-a:calc(var(--fgf-w) / 1.5)}" +
   ".fgf-art{--fgf-top:max(26%,calc(290px - (100cqw - 1024px) * .4));position:absolute;z-index:-2;left:50%;top:max(var(--fgf-top),calc(100% - var(--fgf-a) * (1 - var(--fgf-crown))));height:min(var(--fgf-a),calc((100% - 96px - var(--fgf-top)) / (var(--fgf-chin) - var(--fgf-crown))));aspect-ratio:3 / 2;transform:translate(calc(-50% + var(--fgf-shift) * 100%),calc(var(--fgf-crown) * -100%));pointer-events:none;user-select:none}" +
   ".fgf-img{position:absolute;left:0;top:0;right:0;bottom:0;display:block;width:100%;height:100%;max-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%),linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 9%),linear-gradient(to right,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}" +
-  ".fgf-eye{--fgf-lid:47%;position:absolute;aspect-ratio:1;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .35s ease}" +
+  ".fgf-eye{--fgf-lid:34%;position:absolute;aspect-ratio:1;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .35s ease;box-shadow:inset 0 4px 10px rgba(10,14,10,.55)}" +
   ".fgf-art[data-ready] .fgf-eye{opacity:1}" +
-  ".fgf-rim{position:absolute;left:-113%;top:0;width:326%;height:326%;border-radius:50%;background:radial-gradient(closest-side,rgba(196,208,255,0) 98.1%,rgba(196,208,255,.5) 98.5%,rgba(170,186,250,.34) 100%);transform:translateY(calc((var(--fgf-lid) - 3%) / 3.26))}" +
-  ".fgf-ball{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 46% 38%,#fff 0,#fcfcff 42%,#eceefa 66%,#cfd4f1 86%,#aab2e2 100%);clip-path:circle(160% at 50% calc(var(--fgf-lid) + 160%))}" +
-  ".fgf-pupil{position:absolute;left:26.5%;top:26.5%;width:47%;height:47%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#1a1a22 0,#050507 70%);transform:translate(0%,14%)}" +
-  ".fgf-shade{position:absolute;left:-110%;top:0;width:320%;height:320%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,86,180,0) 92%,rgba(70,86,180,.1) 95.4%,rgba(60,76,170,.3) 98.6%,rgba(48,62,150,.6) 100%);transform:translateY(calc(var(--fgf-lid) / 3.2))}" +
+  ".fgf-rim{position:absolute;left:-113%;top:0;width:326%;height:326%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,120,0) 98.1%,rgba(255,168,76,.45) 98.5%,rgba(245,124,0,.28) 100%);transform:translateY(calc((var(--fgf-lid) - 3%) / 3.26))}" +
+  ".fgf-ball{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 46% 38%,#fff 0,#fcfdfb 44%,#e8ece5 70%,#c8d0c4 88%,#9fa89b 100%);clip-path:circle(160% at 50% calc(var(--fgf-lid) + 160%))}" +
+  ".fgf-pupil{position:absolute;left:25%;top:25%;width:50%;height:50%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#070807 0%,#0b0d0b 39%,#f57c00 43%,#ff9e2c 66%,#8c3b00 94%,#1c1610 100%);box-shadow:0 0 8px rgba(245,124,0,.45);transform:translate(0%,14%)}" +
+  ".fgf-pupil::after{content:'';position:absolute;left:24%;top:20%;width:18%;height:18%;border-radius:50%;background:rgba(255,250,240,.92)}" +
+  ".fgf-shade{position:absolute;left:-110%;top:0;width:320%;height:320%;border-radius:50%;background:radial-gradient(closest-side,rgba(32,38,30,0) 91%,rgba(28,34,26,.14) 95.2%,rgba(22,28,20,.42) 98.6%,rgba(14,18,14,.72) 100%);transform:translateY(calc(var(--fgf-lid) / 3.2))}" +
+  ".fgf-scowl{position:absolute;left:-20%;top:-52%;width:140%;height:80%;background:linear-gradient(to bottom,#2b3128 0%,#495145 64%,#626b5c 92%,rgba(25,30,24,.9) 100%);box-shadow:0 4px 10px rgba(10,14,10,.65);pointer-events:none}" +
+  ".fgf-eye[data-side='left'] .fgf-scowl{transform-origin:78% 100%;transform:rotate(17deg) translateY(calc((var(--fgf-lid) - 34%) * 0.42))}" +
+  ".fgf-eye[data-side='right'] .fgf-scowl{transform-origin:22% 100%;transform:rotate(-17deg) translateY(calc((var(--fgf-lid) - 34%) * 0.42))}" +
+  ".fgf-squint{position:absolute;left:-10%;bottom:-6%;width:120%;height:20%;background:linear-gradient(to top,#424a3e 0%,#5b6456 68%,rgba(28,34,26,.45) 100%);box-shadow:0 -2px 6px rgba(15,20,15,.45);pointer-events:none}" +
+  ".fgf-eye[data-side='left'] .fgf-squint{transform:rotate(-5deg)}" +
+  ".fgf-eye[data-side='right'] .fgf-squint{transform:rotate(5deg)}" +
+  ".fgf-brow{position:absolute;pointer-events:none;opacity:0;transition:opacity .35s ease,transform .25s ease;filter:drop-shadow(0 5px 7px rgba(10,14,10,.62))}" +
+  ".fgf-art[data-ready] .fgf-brow{opacity:1}" +
+  ".fgf-eyeblack{position:absolute;pointer-events:none;opacity:0;transition:opacity .35s ease;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}" +
+  ".fgf-art[data-ready] .fgf-eyeblack{opacity:.86}" +
   ".fgf-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start}" +
   ".fgf-nav{display:flex;grid-row:1}" +
   ".fgf-nav-a{grid-column:1;justify-self:start}" +
@@ -240,9 +251,9 @@ const CSS =
   "@container (max-width:959px){.fgf-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:40px}.fgf-logo{grid-column:1 / -1;grid-row:1;margin-top:-14px}.fgf-nav{grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;justify-self:stretch}.fgf-nav-a{grid-column:1}.fgf-nav-b{grid-column:2}.fgf-col,.fgf-col:last-child{min-width:0}.fgf-gap{min-height:calc(var(--fgf-a) * (1 - var(--fgf-crown)) - 30px)}}" +
   "@container (max-width:599px){.fgf-in{padding:44px 24px 34px}.fgf-top{row-gap:34px}.fgf-nav-a,.fgf-nav-b{grid-column:1 / -1}.fgf-nav-b{grid-row:3}.fgf-head{margin-bottom:19px}.fgf-list{row-gap:18px}}" +
   "@media (prefers-reduced-motion:reduce){.fgf-link,.fgf-link::after,.fgf-mail::after,.fgf-eye{transition:none}}" +
-  ".fgf-root[data-tint='sage'] .fgf-rim{background:radial-gradient(closest-side,rgba(210,220,206,0) 98.1%,rgba(210,220,206,.45) 98.5%,rgba(176,188,172,.32) 100%)}" +
-  ".fgf-root[data-tint='sage'] .fgf-ball{background:radial-gradient(circle at 46% 38%,#fff 0,#fcfdfb 42%,#edf1ec 66%,#d5dbd2 86%,#b3bbb0 100%)}" +
-  ".fgf-root[data-tint='sage'] .fgf-shade{background:radial-gradient(closest-side,rgba(70,78,66,0) 92%,rgba(70,78,66,.1) 95.4%,rgba(58,66,54,.3) 98.6%,rgba(44,50,40,.58) 100%)}" +
+  ".fgf-root[data-tint='sage'] .fgf-rim{background:radial-gradient(closest-side,rgba(255,190,120,0) 98.1%,rgba(255,168,76,.42) 98.5%,rgba(245,124,0,.28) 100%)}" +
+  ".fgf-root[data-tint='sage'] .fgf-ball{background:radial-gradient(circle at 46% 38%,#fff 0,#fcfdfb 44%,#e8ece5 70%,#c8d0c4 88%,#9fa89b 100%)}" +
+  ".fgf-root[data-tint='sage'] .fgf-shade{background:radial-gradient(closest-side,rgba(32,38,30,0) 91%,rgba(28,34,26,.14) 95.2%,rgba(22,28,20,.42) 98.6%,rgba(14,18,14,.72) 100%)}" +
   ".fgf-root[data-tint='sage'] .fgf-link{color:rgba(255,255,255,.92)}" +
   ".fgf-root[data-tint='sage'] .fgf-mail{text-shadow:0 1px 10px rgba(34,40,30,.32)}"
 
@@ -636,23 +647,90 @@ export default function FuzzyGazeFooter({
             filter: tintFilter === "sage" ? `url(#${tintId})` : undefined,
           }}
         />
-        {eyes.map((eye, i) => (
-          <span
-            key={i}
-            className="fgf-eye"
-            style={{
-              left: (eye.x - eye.r) * 100 + "%",
-              top: (eye.y - eye.r * ASPECT) * 100 + "%",
-              width: eye.r * 200 + "%",
-            }}
-          >
-            <span className="fgf-rim" />
-            <span className="fgf-ball">
-              <span className="fgf-pupil" />
-              <span className="fgf-shade" />
-            </span>
-          </span>
-        ))}
+        {eyes.map((eye, i) => {
+          const isLeft = i === 0
+          const diameterPct = eye.r * 200
+          return (
+            <Fragment key={i}>
+              <span
+                className="fgf-eye"
+                data-side={isLeft ? "left" : "right"}
+                style={{
+                  left: (eye.x - eye.r) * 100 + "%",
+                  top: (eye.y - eye.r * ASPECT) * 100 + "%",
+                  width: diameterPct + "%",
+                }}
+              >
+                <span className="fgf-rim" />
+                <span className="fgf-ball">
+                  <span className="fgf-pupil" />
+                  <span className="fgf-shade" />
+                </span>
+                <span className="fgf-scowl" />
+                <span className="fgf-squint" />
+              </span>
+
+              {/* Aggressive Furrowed Yeti Brow Ridge */}
+              <svg
+                viewBox="0 0 120 42"
+                fill="none"
+                className="fgf-brow"
+                style={{
+                  left: (eye.x - eye.r * 1.28) * 100 + "%",
+                  top: (eye.y - eye.r * ASPECT * 1.15) * 100 + "%",
+                  width: eye.r * 255 + "%",
+                  transform: isLeft ? "rotate(15deg)" : "scaleX(-1) rotate(15deg)",
+                }}
+              >
+                {/* Dark furrowed shadow beneath tufted fur */}
+                <path
+                  d="M6 20 Q56 14 114 30 L108 38 Q56 24 8 28 Z"
+                  fill="#1f251d"
+                />
+                {/* Textured tufted sage-olive brow fur */}
+                <path
+                  d="M4 16 L18 6 L28 11 L44 3 L58 10 L74 4 L90 12 L106 8 L116 24 Q72 22 6 24 Z"
+                  fill="#525a4e"
+                  stroke="#363d33"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+                {/* Crisp backlit frost rim highlight on upper fur tufts */}
+                <path
+                  d="M8 14 L18 7 L28 11 L44 4 L58 10 L74 5 L90 12 L105 9"
+                  stroke="#cdd4ca"
+                  strokeOpacity="0.6"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              {/* Athletic Player Eye-Black Stripes tucked cleanly below outer eye */}
+              <svg
+                viewBox="0 0 64 22"
+                fill="none"
+                className="fgf-eyeblack"
+                style={{
+                  left: (isLeft ? eye.x - eye.r * 1.1 : eye.x - eye.r * 0.25) * 100 + "%",
+                  top: (eye.y + eye.r * ASPECT * 0.96) * 100 + "%",
+                  width: eye.r * 135 + "%",
+                  transform: isLeft ? "rotate(8deg)" : "scaleX(-1) rotate(8deg)",
+                }}
+              >
+                <path
+                  d="M4 6 L54 4 L50 11 L2 12 Z"
+                  fill="#191e17"
+                  fillOpacity="0.88"
+                />
+                <path
+                  d="M10 15 L58 13 L56 18 L8 19 Z"
+                  fill="#F57C00"
+                  fillOpacity="0.88"
+                />
+              </svg>
+            </Fragment>
+          )
+        })}
       </div>
 
       {rain && <canvas ref={rainRef} className="fgf-rain" aria-hidden="true" />}

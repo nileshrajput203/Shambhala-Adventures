@@ -6,11 +6,11 @@ import {
   BellRing,
   CheckCircle2,
   Loader2,
-  MessageCircle,
   Smile,
   Sparkles,
   X,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { phase1Activities } from "@/config/activities";
 import { getWhatsAppUrl } from "@/config/site";
 import { usePrefersReducedMotion } from "@/components/motion/GsapEngine";
@@ -237,6 +237,19 @@ export function ComingSoonModalProvider({ children }: { children: React.ReactNod
         }
       }
 
+      const waMessage = [
+        `Hi Shambhala Adventures! Please notify me as soon as ${activity} opens.`,
+        `Name: ${fullName.trim()}`,
+        `Phone / WhatsApp: ${phone.trim()}`,
+        email.trim() ? `Email: ${email.trim()}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const waUrl = getWhatsAppUrl(waMessage);
+      if (waUrl && typeof window !== "undefined") {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+
       setSubmitted(true);
     } catch {
       setServerError("Network error. Please try again or reach us on WhatsApp.");
@@ -326,7 +339,7 @@ export function ComingSoonModalProvider({ children }: { children: React.ReactNod
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 bg-[#25D366] px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-charcoal transition-transform hover:-translate-y-0.5"
                       >
-                        <MessageCircle className="h-4 w-4" />
+                        <WhatsAppIcon className="h-4 w-4" />
                         Ping Us On WhatsApp
                       </a>
                     )}

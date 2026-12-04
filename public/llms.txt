@@ -1,35 +1,28 @@
 # Shambhala Adventures
 
-> Outdoor adventure and recreational destination near Shambhala Farms, Palghar, Maharashtra, India.
+> Outdoor adventure park and garden café near Shambhala Farms in Palghar, Maharashtra, India — built for weekend outings, friends, families, college trips, and corporate offsites from Palghar, Boisar, Vasai-Virar, Thane, and Mumbai.
 
-## Verified Overview
-- **Brand Name**: Shambhala Adventures
-- **Tagline**: More Than a Game. It's an Adventure.
-- **Location**: Near Shambhala Farms, Palghar, Maharashtra, India
-- **Primary Catchment**: Palghar, Boisar, Vasai-Virar, Thane, Mumbai
-- **Category**: Outdoor Adventure Park & Recreational Destination (not a conventional hotel or travel agency)
+## Verified Business Facts
+- **Name:** Shambhala Adventures
+- **Location:** Near Shambhala Farms, Palghar, Maharashtra, India
+- **Google Maps:** https://maps.app.goo.gl/DjfR8N7P9ehE4iu97
+- **Phone / WhatsApp:** +91 87664 43764
+- **Instagram:** https://www.instagram.com/shambhala.adventures/
+- **Service Area:** Palghar, Boisar, Vasai-Virar, Thane, Mumbai, and surrounding Maharashtra regions
+- **Bookings & Timings:** Advance enquiry recommended for groups; slot timings and rates are confirmed directly via WhatsApp or the online enquiry form.
 
-## Phase 1 Activities & Facilities
-- **Paintball Arena** (`/adventures/paintball`): Team-based tactical outdoor paintball battles with protective gear and pre-game briefing.
-- **Target Shooting** (`/adventures/target-shooting`): Supervised recreational target shooting lane with safety eyewear and range guidance.
-- **Archery** (`/adventures/archery`): Beginner-friendly outdoor traditional bow-and-arrow target practice.
-- **Cricket Practice Machine** (`/adventures/cricket`): Outdoor batting practice net equipped with an automated cricket bowling machine.
-- **Café & Garden** (`/cafe-garden`): Small café with open-air garden seating amidst natural greenery.
+## Activities & Arenas
+- [Paintball Arena](/adventures/paintball): Team-based outdoor paintball rounds with wooden cover, protective masks, torso vests, and staff briefing.
+- [Target Shooting](/adventures/target-shooting): Supervised outdoor target shooting lane with safety eyewear, air rifles/pistols, and paper targets.
+- [Archery](/adventures/archery): Open-air archery range with recurve bows, arm guards, coaching briefing, and outdoor target butts.
+- [Cricket Practice Machine](/adventures/cricket): Enclosed outdoor cricket net with an automated bowling machine, batting helmets, and pads.
+- [Café & Garden](/cafe-garden): Shaded open-air lawn seating surrounded by trees for cold drinks, snacks, families, and non-players.
 
-## Group Experiences (`/experiences`)
-- Friends' outings, family visits, college groups, corporate team-building outings, and birthday celebrations.
-
-## Key Navigation URLs
-- Home: `/`
-- Adventures Overview: `/adventures`
-- Group Experiences: `/experiences`
-- Café & Garden: `/cafe-garden`
-- Visual Gallery: `/gallery`
-- About: `/about`
-- Location & Visit Guide: `/visit`
-- Plan Your Visit / Enquiry: `/contact`
-- Visitor FAQs: `/faq`
-
-## Contact & Enquiries
-- Phone / WhatsApp: +91 87664 43764
-- Pricing, group packages, open slot timings, and exact directions are confirmed directly upon enquiry or via WhatsApp.
+## Key Pages
+- [Home](/)
+- [All Adventures](/adventures)
+- [Group Experiences](/experiences)
+- [Visit & Directions](/visit)
+- [Plan Your Visit / Enquiry](/contact)
+- [Frequently Asked Questions](/faq)
+- [About Shambhala Adventures](/about)

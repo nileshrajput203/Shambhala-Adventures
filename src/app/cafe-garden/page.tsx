@@ -12,7 +12,7 @@ export const metadata = buildPageMetadata({
   description:
     "Take a break between outdoor games at the Shambhala Adventures Café & Garden near Shambhala Farms, Palghar, with open-air seating, snacks, and cold drinks.",
   path: "/cafe-garden",
-  image: "/images/cafe-garden.jpg",
+  image: "/images/cafe-garden-poster.png",
 });
 
 export default function CafeGardenPage() {
@@ -90,7 +90,8 @@ export default function CafeGardenPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 relative aspect-[16/10] w-full overflow-hidden">
+            <div className="lg:col-span-7">
+              <div className="relative mx-auto aspect-[3/4] w-full max-w-[440px] overflow-hidden">
               <Image
                 src={cafeGardenData.heroImage.src}
                 alt={cafeGardenData.heroImage.alt}
@@ -98,6 +99,7 @@ export default function CafeGardenPage() {
                 sizes="(max-width: 1024px) 100vw, 56vw"
                 className="object-cover"
               />
+              </div>
             </div>
           </div>
         </div>

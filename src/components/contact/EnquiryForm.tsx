@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Check, Copy, Loader2, Send, AlertCircle, Info, MessageCircle } from "lucide-react";
+import { Check, Copy, Loader2, Send, AlertCircle, Info } from "lucide-react";
 import { phase1Activities } from "@/config/activities";
 import { getWhatsAppUrl } from "@/config/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 const activityChoices = [
   ...phase1Activities.map((a) => a.name),
@@ -130,6 +131,11 @@ export function EnquiryForm() {
         .filter(Boolean)
         .join("\n");
 
+      const waUrl = getWhatsAppUrl(formattedSummary);
+      if (waUrl && typeof window !== "undefined") {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+
       setResult({
         mode: data.mode,
         notice: data.notice,
@@ -165,16 +171,16 @@ export function EnquiryForm() {
       id="enquiry-form"
       onSubmit={handleSubmit}
       noValidate
-      className="space-y-6 border border-sand/20 bg-charcoal-card p-6 sm:p-10"
+      className="space-y-6 border border-olive/15 bg-white p-6 shadow-sm sm:p-10"
     >
-      <div className="border-b border-sand/15 pb-5">
+      <div className="border-b border-olive/12 pb-5">
         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-orange">
           Visit &amp; Group Enquiry
         </span>
-        <h2 className="mt-2 font-display text-3xl font-extrabold uppercase text-ivory">
+        <h2 className="mt-2 font-display text-3xl font-extrabold uppercase text-charcoal">
           Plan Your Visit to Shambhala
         </h2>
-        <p className="mt-1.5 text-sm text-ivory/70">
+        <p className="mt-1.5 text-sm text-olive/75">
           Share your preferred date, squad size, and activities. Our team confirms availability
           and rates directly.
         </p>
@@ -199,7 +205,7 @@ export function EnquiryForm() {
         <div>
           <label
             htmlFor="fullName"
-            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-sand"
+            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-olive/75"
           >
             Full Name *
           </label>
@@ -211,7 +217,7 @@ export function EnquiryForm() {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className="w-full border border-sand/25 bg-charcoal px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 focus:border-orange focus:outline-none"
+            className="w-full border border-olive/20 bg-ivory/50 px-4 py-3 text-sm text-charcoal placeholder:text-olive/40 focus:border-orange focus:bg-white focus:outline-none"
           />
           {errors.fullName && (
             <p className="mt-1.5 text-xs text-orange">{errors.fullName}</p>
@@ -222,7 +228,7 @@ export function EnquiryForm() {
         <div>
           <label
             htmlFor="phone"
-            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-sand"
+            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-olive/75"
           >
             Phone / WhatsApp Number *
           </label>
@@ -234,7 +240,7 @@ export function EnquiryForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="e.g. +91 ..."
-            className="w-full border border-sand/25 bg-charcoal px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 focus:border-orange focus:outline-none"
+            className="w-full border border-olive/20 bg-ivory/50 px-4 py-3 text-sm text-charcoal placeholder:text-olive/40 focus:border-orange focus:bg-white focus:outline-none"
           />
           {errors.phone && (
             <p className="mt-1.5 text-xs text-orange">{errors.phone}</p>
@@ -245,7 +251,7 @@ export function EnquiryForm() {
         <div>
           <label
             htmlFor="email"
-            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-sand"
+            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-olive/75"
           >
             Email (Optional)
           </label>
@@ -256,7 +262,7 @@ export function EnquiryForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full border border-sand/25 bg-charcoal px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 focus:border-orange focus:outline-none"
+            className="w-full border border-olive/20 bg-ivory/50 px-4 py-3 text-sm text-charcoal placeholder:text-olive/40 focus:border-orange focus:bg-white focus:outline-none"
           />
           {errors.email && (
             <p className="mt-1.5 text-xs text-orange">{errors.email}</p>
@@ -267,7 +273,7 @@ export function EnquiryForm() {
         <div>
           <label
             htmlFor="visitDate"
-            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-sand"
+            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-olive/75"
           >
             Preferred Visit Date *
           </label>
@@ -278,7 +284,7 @@ export function EnquiryForm() {
             required
             value={visitDate}
             onChange={(e) => setVisitDate(e.target.value)}
-            className="w-full border border-sand/25 bg-charcoal px-4 py-3 text-sm text-ivory focus:border-orange focus:outline-none [color-scheme:dark]"
+            className="w-full border border-olive/20 bg-ivory/50 px-4 py-3 text-sm text-charcoal focus:border-orange focus:bg-white focus:outline-none [color-scheme:light]"
           />
           {errors.visitDate && (
             <p className="mt-1.5 text-xs text-orange">{errors.visitDate}</p>
@@ -289,7 +295,7 @@ export function EnquiryForm() {
         <div>
           <label
             htmlFor="visitors"
-            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-sand"
+            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-olive/75"
           >
             Number of Visitors *
           </label>
@@ -302,7 +308,7 @@ export function EnquiryForm() {
             required
             value={visitors}
             onChange={(e) => setVisitors(e.target.value)}
-            className="w-full border border-sand/25 bg-charcoal px-4 py-3 text-sm text-ivory focus:border-orange focus:outline-none"
+            className="w-full border border-olive/20 bg-ivory/50 px-4 py-3 text-sm text-charcoal focus:border-orange focus:bg-white focus:outline-none"
           />
           {errors.visitors && (
             <p className="mt-1.5 text-xs text-orange">{errors.visitors}</p>
@@ -313,7 +319,7 @@ export function EnquiryForm() {
         <div>
           <label
             htmlFor="visitType"
-            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-sand"
+            className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-olive/75"
           >
             Type of Visit
           </label>
@@ -322,7 +328,7 @@ export function EnquiryForm() {
             name="visitType"
             value={visitType}
             onChange={(e) => setVisitType(e.target.value)}
-            className="w-full border border-sand/25 bg-charcoal px-4 py-3 text-sm text-ivory focus:border-orange focus:outline-none"
+            className="w-full border border-olive/20 bg-ivory/50 px-4 py-3 text-sm text-charcoal focus:border-orange focus:bg-white focus:outline-none"
           >
             {visitTypes.map((type) => (
               <option key={type} value={type}>
@@ -335,7 +341,7 @@ export function EnquiryForm() {
 
       {/* Interested Activities */}
       <div>
-        <span className="mb-2.5 block font-mono text-[11px] uppercase tracking-wider text-sand">
+        <span className="mb-2.5 block font-mono text-[11px] uppercase tracking-wider text-olive/75">
           Interested Activities *
         </span>
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -349,14 +355,14 @@ export function EnquiryForm() {
                 onClick={() => toggleActivity(name)}
                 className={`flex items-center justify-between border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                   checked
-                    ? "border-orange bg-orange/15 text-ivory"
-                    : "border-sand/20 bg-charcoal text-ivory/70 hover:border-sand/45"
+                    ? "border-orange bg-orange/12 text-charcoal"
+                    : "border-olive/20 bg-ivory/40 text-charcoal/75 hover:border-olive/45"
                 }`}
               >
                 <span>{name}</span>
                 <span
                   className={`flex h-4 w-4 items-center justify-center border ${
-                    checked ? "border-orange bg-orange text-charcoal" : "border-sand/40"
+                    checked ? "border-orange bg-orange text-charcoal" : "border-olive/35"
                   }`}
                 >
                   {checked && <Check className="h-3 w-3" />}
@@ -374,7 +380,7 @@ export function EnquiryForm() {
       <div>
         <label
           htmlFor="message"
-          className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-sand"
+          className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-olive/75"
         >
           Additional Notes (Optional)
         </label>
@@ -385,14 +391,14 @@ export function EnquiryForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us about preferred timing, group requirements, or any questions..."
-          className="w-full border border-sand/25 bg-charcoal px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 focus:border-orange focus:outline-none"
+          className="w-full border border-olive/20 bg-ivory/50 px-4 py-3 text-sm text-charcoal placeholder:text-olive/40 focus:border-orange focus:bg-white focus:outline-none"
         />
       </div>
 
       {serverError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 border border-orange/60 bg-orange/10 p-4 text-sm text-ivory"
+          className="flex items-start gap-2.5 border border-orange/60 bg-orange/10 p-4 text-sm text-charcoal"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
           <span>{serverError}</span>
@@ -405,24 +411,24 @@ export function EnquiryForm() {
           className={`space-y-3 border p-5 ${
             result.mode === "delivered"
               ? "border-[#25D366]/60 bg-[#25D366]/10"
-              : "border-sand/40 bg-olive/40"
+              : "border-olive/20 bg-ivory"
           }`}
         >
-          <div className="flex items-start gap-2.5 text-sm text-ivory">
+          <div className="flex items-start gap-2.5 text-sm text-charcoal">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
             <span>{result.notice}</span>
           </div>
 
           {result.mode === "placeholder" && result.formattedSummary && (
-            <div className="space-y-3 border-t border-sand/20 pt-3">
-              <pre className="overflow-x-auto whitespace-pre-wrap bg-charcoal p-3.5 font-mono text-xs text-sand">
+            <div className="space-y-3 border-t border-olive/15 pt-3">
+              <pre className="overflow-x-auto whitespace-pre-wrap bg-white p-3.5 font-mono text-xs text-charcoal border border-olive/10">
                 {result.formattedSummary}
               </pre>
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={copySummary}
-                  className="inline-flex items-center gap-2 border border-sand/30 bg-charcoal px-4 py-2 text-xs font-bold uppercase tracking-wider text-ivory hover:border-orange cursor-pointer"
+                  className="inline-flex items-center gap-2 border border-olive/25 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-charcoal hover:border-orange cursor-pointer"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-orange" /> : <Copy className="h-3.5 w-3.5" />}
                   {copied ? "Copied" : "Copy Enquiry Summary"}
@@ -434,7 +440,7 @@ export function EnquiryForm() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-[#25D366] px-4 py-2 text-xs font-bold uppercase tracking-wider text-charcoal"
                   >
-                    <MessageCircle className="h-3.5 w-3.5" />
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
                     Send on WhatsApp
                   </a>
                 )}

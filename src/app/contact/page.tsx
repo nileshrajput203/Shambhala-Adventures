@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import { MapPin, Clock, Phone, Mail } from "lucide-react";
+import { MapPin, Clock, Phone, Mail, ArrowUpRight } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { getPhoneHref, siteConfig } from "@/config/site";
 import { PageHero } from "@/components/layout/PageHero";
@@ -27,13 +27,13 @@ export default function ContactPage() {
         ]}
       />
 
-      <section className="bg-charcoal py-16 text-ivory sm:py-24">
+      <section className="bg-ivory py-16 text-charcoal sm:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Enquiry Form */}
           <div className="lg:col-span-7">
             <Suspense
               fallback={
-                <div className="border border-sand/20 bg-charcoal-card p-10 text-sm text-sand">
+                <div className="border border-olive/15 bg-white p-10 text-sm text-olive/75 shadow-sm">
                   Loading enquiry form...
                 </div>
               }
@@ -44,42 +44,53 @@ export default function ContactPage() {
 
           {/* Direct Contact & Configuration Details */}
           <aside className="lg:col-span-5 space-y-6">
-            <div className="border border-sand/20 bg-olive/35 p-7 sm:p-8 space-y-6">
+            <div className="border border-olive/15 bg-white p-7 sm:p-8 space-y-6 shadow-sm">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-orange">
                   Direct Channels
                 </span>
-                <h2 className="mt-2 font-display text-3xl font-extrabold uppercase text-ivory">
+                <h2 className="mt-2 font-display text-3xl font-extrabold uppercase text-charcoal">
                   Reach Shambhala Adventures
                 </h2>
               </div>
 
               <div className="space-y-4 text-sm">
-                <div className="flex items-start gap-3 border-b border-sand/15 pb-4">
+                <div className="flex items-start gap-3 border-b border-olive/12 pb-4">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-olive/65">
                       Location
                     </span>
-                    <span>{siteConfig.location.fullAddress}</span>
+                    <span className="block text-charcoal">{siteConfig.location.fullAddress}</span>
+                    {siteConfig.location.mapsUrl && (
+                      <a
+                        href={siteConfig.location.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange hover:underline"
+                      >
+                        Open in Google Maps
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 border-b border-sand/15 pb-4">
+                <div className="flex items-start gap-3 border-b border-olive/12 pb-4">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-olive/65">
                       Phone / WhatsApp
                     </span>
                     {phoneHref && siteConfig.contact.phone ? (
                       <a
                         href={phoneHref}
-                        className="font-semibold text-ivory hover:text-orange transition-colors"
+                        className="font-semibold text-charcoal hover:text-orange transition-colors"
                       >
                         {siteConfig.contact.phone}
                       </a>
                     ) : (
-                      <span className="text-ivory/80">
+                      <span className="text-charcoal/80">
                         {siteConfig.contact.phonePlaceholder}
                       </span>
                     )}
@@ -87,15 +98,15 @@ export default function ContactPage() {
                 </div>
 
                 {siteConfig.contact.email && (
-                  <div className="flex items-start gap-3 border-b border-sand/15 pb-4">
+                  <div className="flex items-start gap-3 border-b border-olive/12 pb-4">
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                     <div>
-                      <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
+                      <span className="block font-mono text-[10px] uppercase tracking-wider text-olive/65">
                         Email
                       </span>
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="text-ivory/85 hover:text-orange transition-colors"
+                        className="text-charcoal/85 hover:text-orange transition-colors"
                       >
                         {siteConfig.contact.email}
                       </a>
@@ -106,10 +117,10 @@ export default function ContactPage() {
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                   <div>
-                    <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-olive/65">
                       Hours
                     </span>
-                    <span className="text-ivory/80">
+                    <span className="text-charcoal/80">
                       {siteConfig.contact.openingHours ??
                         siteConfig.contact.openingHoursPlaceholder}
                     </span>
@@ -118,12 +129,12 @@ export default function ContactPage() {
               </div>
 
               <div className="pt-2">
-                <VisitActionButtons />
+                <VisitActionButtons tone="light" />
               </div>
             </div>
 
-            <div className="border border-sand/15 bg-charcoal-card p-6 text-xs leading-relaxed text-ivory/70">
-              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-sand mb-2">
+            <div className="border border-olive/15 bg-white p-6 text-xs leading-relaxed text-olive/75 shadow-sm">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-charcoal font-semibold mb-2">
                 Serving Visitors From
               </span>
               Palghar · Boisar · Vasai-Virar · Thane · Mumbai &amp; surrounding Maharashtra

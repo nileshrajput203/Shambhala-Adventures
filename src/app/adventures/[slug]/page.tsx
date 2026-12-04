@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, ShieldAlert, Users, Wrench } from "lucide-react";
 import { getActivityBySlug, phase1Activities } from "@/config/activities";
-import { buildFAQSchema, buildPageMetadata } from "@/lib/seo";
+import { buildActivitySchema, buildFAQSchema, buildPageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { PageHero } from "@/components/layout/PageHero";
 import { ActivityGallery } from "@/components/adventures/ActivityGallery";
@@ -50,6 +50,7 @@ export default async function ActivityDetailPage({
 
   return (
     <>
+      <StructuredData data={buildActivitySchema(activity)} />
       <StructuredData data={buildFAQSchema(activity.faqs)} />
 
       <PageHero
@@ -191,7 +192,7 @@ export default async function ActivityDetailPage({
               </h2>
             </div>
             <span className="font-mono text-[11px] text-sand/75">
-              Click any photo to expand
+              Photos coming soon · Tap any card to get notified
             </span>
           </div>
 
@@ -212,8 +213,8 @@ export default async function ActivityDetailPage({
             <FaqAccordion items={activity.faqs} theme="light" />
           </div>
 
-          <div className="lg:col-span-5 bg-charcoal p-8 text-ivory flex flex-col justify-between space-y-6">
-            <div>
+          <div className="lg:col-span-5 lg:self-start lg:sticky lg:top-28 border border-sand/20 bg-charcoal p-7 sm:p-8 text-ivory space-y-6">
+            <div className="border-b border-sand/15 pb-5">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-orange">
                 Plan Your Session
               </span>
@@ -226,7 +227,22 @@ export default async function ActivityDetailPage({
               </p>
             </div>
 
-            <div className="space-y-4">
+            <dl className="grid grid-cols-2 gap-3 text-xs">
+              <div className="border border-sand/15 bg-charcoal-card px-3.5 py-2.5">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-sand/70">
+                  Location
+                </dt>
+                <dd className="mt-1 font-semibold text-ivory">Palghar, Maharashtra</dd>
+              </div>
+              <div className="border border-sand/15 bg-charcoal-card px-3.5 py-2.5">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-sand/70">
+                  Safety Gear
+                </dt>
+                <dd className="mt-1 font-semibold text-ivory">Included On-Site</dd>
+              </div>
+            </dl>
+
+            <div className="space-y-3 pt-1">
               <EnquireTriggerButton
                 activity={activity.name}
                 source={`adventure_footer_cta_${activity.slug}`}
@@ -237,6 +253,7 @@ export default async function ActivityDetailPage({
               </EnquireTriggerButton>
               <VisitActionButtons
                 variant="compact"
+                fullWidth
                 message={`Hi Shambhala Adventures, I would like to enquire about ${activity.name} in Palghar.`}
               />
             </div>

@@ -41,6 +41,8 @@ export type PolaroidLineCarouselProps = {
   string?: string
   background?: string
   ink?: string
+  /** Optional frosted label centered over each print image (e.g. "Coming Soon"). */
+  overlayLabel?: string
   onChange?: (index: number) => void
   className?: string
   style?: React.CSSProperties
@@ -244,6 +246,8 @@ const PL_CSS = [
   ".pl-card[data-on='0'] .pl-print{transform:scale(.9);filter:saturate(.7) brightness(.96)}",
   ".pl-shot{position:relative;aspect-ratio:1;overflow:hidden;background:#d9d5cc}",
   ".pl-shot img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;pointer-events:none}",
+  ".pl-shot-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:rgba(11,11,11,.26);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}",
+  ".pl-shot-badge{border:1px solid rgba(248,246,239,.45);background:rgba(11,11,11,.55);padding:6px 12px;color:#f8f6ef;font:700 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;text-align:center}",
   ".pl-note{height:46px;display:flex;align-items:center;justify-content:center;padding:0 6px;font:italic 400 15px/1.1 ui-serif,Georgia,'Times New Roman',serif;color:#3b3833;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
   ".pl-peg{position:absolute;left:50%;top:0;width:10px;height:26px;margin-left:-5px;border-radius:2px;background:linear-gradient(90deg,#c9a67a,#e3c9a1 45%,#b8915f);box-shadow:0 2px 3px rgba(0,0,0,.25)}",
   ".pl-peg::after{content:'';position:absolute;left:4px;top:8px;width:2px;height:7px;background:rgba(80,60,30,.45);border-radius:1px}",
@@ -272,6 +276,7 @@ export default function PolaroidLineCarousel({
   string = "#8a7f72",
   background = "var(--color-background, #efece6)",
   ink = "var(--color-foreground, #161513)",
+  overlayLabel,
   onChange,
   className,
   style,
@@ -491,6 +496,11 @@ export default function PolaroidLineCarousel({
               {srcs[i] ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={srcs[i]} alt={sl.alt || sl.title || ""} draggable={false} />
+              ) : null}
+              {overlayLabel ? (
+                <div className="pl-shot-overlay" aria-hidden="true">
+                  <span className="pl-shot-badge">{overlayLabel}</span>
+                </div>
               ) : null}
             </div>
             <div className="pl-note">{sl.title || ""}</div>

@@ -10,6 +10,7 @@ import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { useGSAP } from "@gsap/react";
 import { phase1Activities } from "@/config/activities";
+import { siteConfig } from "@/config/site";
 import { usePrefersReducedMotion } from "@/components/motion/GsapEngine";
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, MotionPathPlugin, useGSAP);
@@ -22,6 +23,9 @@ interface BoardNode {
   height: number;
   tiltDeg: number;
   zoneTag: string;
+  imageSrc?: string;
+  noOverlay?: boolean;
+  footerTitle?: string;
 }
 
 /**
@@ -34,58 +38,68 @@ const BOARD_H = 2000;
 
 const BOARD_NODES: BoardNode[] = [
   {
-    activity: phase1Activities[0], // Paintball Arena
-    left: 340,
-    top: 380,
-    width: 460,
-    height: 360,
+    activity: phase1Activities[0], // Paintball Arena (3:4 portrait poster)
+    left: 382,
+    top: 310,
+    width: 375,
+    height: 500,
     tiltDeg: -1.6,
     zoneTag: "STOP 01 · PAINTBALL",
+    imageSrc: "/images/paintball-poster.jpg",
+    noOverlay: true,
+    footerTitle: "Paintball",
   },
   {
-    activity: phase1Activities[1], // Target Shooting
-    left: 1060,
-    top: 1120,
-    width: 460,
-    height: 360,
+    activity: phase1Activities[1], // Target Shooting (3:4 portrait poster)
+    left: 1103,
+    top: 1050,
+    width: 375,
+    height: 500,
     tiltDeg: 1.4,
     zoneTag: "STOP 02 · SHOOTING LANE",
+    imageSrc: "/images/target-shooting-poster.jpg",
+    noOverlay: true,
+    footerTitle: "Target Shooting",
   },
   {
-    activity: phase1Activities[2], // Archery
-    left: 1780,
-    top: 420,
-    width: 460,
-    height: 360,
+    activity: phase1Activities[2], // Archery (3:4 portrait poster)
+    left: 1890,
+    top: 340,
+    width: 375,
+    height: 500,
     tiltDeg: -1.2,
     zoneTag: "STOP 03 · ARCHERY",
+    imageSrc: "/images/archery-poster.jpg",
+    noOverlay: true,
+    footerTitle: "Archery",
   },
   {
-    activity: phase1Activities[3], // Cricket Practice Machine
-    left: 2320,
-    top: 1180,
-    width: 460,
-    height: 360,
+    activity: phase1Activities[3], // Cricket Practice Machine (3:4 portrait poster)
+    left: 2463,
+    top: 1120,
+    width: 375,
+    height: 500,
     tiltDeg: 1.1,
     zoneTag: "STOP 04 · CRICKET NET",
+    imageSrc: "/images/cricket-poster.png",
+    noOverlay: true,
+    footerTitle: "Cricket Net",
   },
 ];
 
 const BOARD_ROADS = [
-  // Map 1 (bottom-right edge) -> Map 2 (top-left edge)
+  // Edge-to-edge wide U-shaped arcs (never overlap inside card images)
   {
     id: "eb-road-1",
-    d: "M 570 740 C 590 980, 810 1280, 1060 1290",
+    d: "M 570 810 C 570 1240, 800 1300, 1103 1300",
   },
-  // Map 2 (right edge) -> Map 3 (bottom-left edge)
   {
     id: "eb-road-2",
-    d: "M 1520 1290 C 1740 1260, 1690 610, 1780 600",
+    d: "M 1478 1300 C 1880 1300, 2078 1180, 2078 840",
   },
-  // Map 3 (bottom-right edge) -> Map 4 (top edge)
   {
     id: "eb-road-3",
-    d: "M 2010 780 C 2040 1040, 2290 940, 2550 1180",
+    d: "M 2265 590 C 2560 590, 2650 760, 2650 1120",
   },
 ];
 
@@ -110,6 +124,19 @@ export function MapTrailSection() {
   const worldRef = useRef<HTMLDivElement>(null);
   const [activeStop, setActiveStop] = useState(1);
   const reducedMotion = usePrefersReducedMotion();
+
+  const handleSkipSection = () => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const st = ScrollTrigger.getAll().find((t) => t.trigger === el);
+    const targetY = st
+      ? st.end + 2
+      : el.offsetTop + el.offsetHeight;
+    window.scrollTo({
+      top: targetY,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  };
 
   useGSAP(
     () => {
@@ -156,8 +183,8 @@ export function MapTrailSection() {
         const curVw = window.innerWidth;
         const curVh = window.innerHeight;
         const focusZoom = isDesktop
-          ? Math.min(1.26, (curVw * 0.42) / 460)
-          : Math.min(0.76, (curVw * 0.82) / 460);
+          ? Math.min(1.26, (curVw * 0.42) / 460, (curVh * 0.68) / 500)
+          : Math.min(0.76, (curVw * 0.82) / 460, (curVh * 0.58) / 500);
         const pullZoom = isDesktop ? 0.56 : 0.31;
 
         // Initial camera locked on Map 1 (fully lit, others dimmed to 15%)
@@ -176,7 +203,7 @@ export function MapTrailSection() {
             pin: true,
             scrub: 1.2,
             anticipatePin: 1,
-            refreshPriority: 1,
+            refreshPriority: 2,
             invalidateOnRefresh: true,
           },
         });
@@ -222,9 +249,9 @@ export function MapTrailSection() {
             .to(
               tiltWrap,
               {
-                rotation: i % 2 === 0 ? 1.1 : -1.1,
+                rotation: i % 2 === 0 ? 0.55 : -0.55,
                 duration: 0.9,
-                ease: "power2.inOut",
+                ease: "sine.inOut",
               },
               "<"
             );
@@ -242,9 +269,9 @@ export function MapTrailSection() {
             .to(
               world,
               {
-                ...camTo(midNode, pullZoom * 1.06, curVw, curVh),
-                duration: 1.0,
-                ease: "power1.inOut",
+                ...camTo(midNode, pullZoom * 1.04, curVw, curVh),
+                duration: 1.45,
+                ease: "sine.inOut",
               },
               "<"
             );
@@ -270,17 +297,17 @@ export function MapTrailSection() {
             world,
             {
               ...camTo(nextNode, focusZoom, curVw, curVh),
-              duration: 1.35,
-              ease: "power3.inOut",
+              duration: 1.4,
+              ease: "power2.inOut",
             },
-            ">-0.45"
+            ">-0.5"
           )
             .to(
               tiltWrap,
               {
-                rotation: i % 2 === 0 ? -0.7 : 0.7,
-                duration: 1.35,
-                ease: "power3.inOut",
+                rotation: i % 2 === 0 ? -0.45 : 0.45,
+                duration: 1.4,
+                ease: "sine.inOut",
               },
               "<"
             )
@@ -352,8 +379,8 @@ export function MapTrailSection() {
             {/* Subtle background expedition contours */}
             <circle cx="570" cy="560" r="360" stroke="#C9B28B" strokeOpacity="0.08" strokeDasharray="8 14" />
             <circle cx="1290" cy="1300" r="410" stroke="#C9B28B" strokeOpacity="0.08" strokeDasharray="8 14" />
-            <circle cx="2010" cy="600" r="370" stroke="#C9B28B" strokeOpacity="0.08" strokeDasharray="8 14" />
-            <circle cx="2550" cy="1360" r="390" stroke="#C9B28B" strokeOpacity="0.08" strokeDasharray="8 14" />
+            <circle cx="2078" cy="590" r="370" stroke="#C9B28B" strokeOpacity="0.08" strokeDasharray="8 14" />
+            <circle cx="2650" cy="1370" r="390" stroke="#C9B28B" strokeOpacity="0.08" strokeDasharray="8 14" />
 
             {/* Faint unlit trail guide */}
             {BOARD_ROADS.map((road) => (
@@ -431,42 +458,62 @@ export function MapTrailSection() {
               <Link
                 href={`/adventures/${node.activity.slug}`}
                 data-cursor="EXPLORE"
-                className="group relative flex h-full w-full flex-col justify-between overflow-hidden border-2 border-sand/35 bg-[#121810] p-6 shadow-[0_28px_70px_rgba(0,0,0,0.85)] transition-colors hover:border-orange"
+                aria-label={`Open ${node.activity.name}`}
+                className={`group relative flex h-full w-full flex-col justify-between overflow-hidden border-2 border-sand/35 bg-[#121810] shadow-[0_28px_70px_rgba(0,0,0,0.85)] transition-colors hover:border-orange ${
+                  node.noOverlay ? "p-0" : "p-6"
+                }`}
               >
                 <Image
-                  src={node.activity.heroImage.src}
+                  src={node.imageSrc ?? node.activity.heroImage.src}
                   alt={node.activity.heroImage.alt}
                   fill
                   sizes="480px"
-                  className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105 group-hover:opacity-75"
+                  className={`object-cover transition-transform duration-700 group-hover:scale-105 ${
+                    node.noOverlay
+                      ? "opacity-100"
+                      : "opacity-55 group-hover:opacity-75"
+                  }`}
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#090D08] via-[#0F150E]/60 to-[#090D08]/80"
-                />
+                {node.noOverlay ? (
+                  <div className="relative z-10 mt-auto flex items-end justify-between gap-3 bg-gradient-to-t from-charcoal/90 via-charcoal/55 to-transparent px-4 pt-8 pb-3.5">
+                    <p className="font-display text-2xl font-extrabold uppercase leading-none tracking-tight text-ivory">
+                      {node.footerTitle ?? node.activity.shortTitle}
+                    </p>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-sand group-hover:text-orange transition-colors">
+                      Explore →
+                    </span>
+                  </div>
+                ) : (
+                  <>
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#090D08] via-[#0F150E]/60 to-[#090D08]/80"
+                    />
 
-                {/* Corner reticles */}
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 border border-orange/50 bg-charcoal/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-orange">
-                    <Crosshair className="h-3 w-3" />
-                    {node.zoneTag}
-                  </span>
-                  <span className="flex h-9 w-9 items-center justify-center border border-sand/30 bg-charcoal/80 text-ivory group-hover:border-orange group-hover:bg-orange group-hover:text-charcoal transition-colors">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
+                    {/* Corner reticles */}
+                    <div className="relative z-10 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1.5 border border-orange/50 bg-charcoal/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-orange">
+                        <Crosshair className="h-3 w-3" />
+                        {node.zoneTag}
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center border border-sand/30 bg-charcoal/80 text-ivory group-hover:border-orange group-hover:bg-orange group-hover:text-charcoal transition-colors">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
 
-                <div className="relative z-10 space-y-2">
-                  <h3 className="font-display text-4xl font-extrabold uppercase leading-none text-ivory group-hover:text-orange transition-colors">
-                    {node.activity.name}
-                  </h3>
-                  <p className="text-sm leading-snug text-ivory/80">
-                    {node.activity.tagline}
-                  </p>
-                  <span className="inline-flex items-center gap-1.5 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-sand">
-                    View Activity →
-                  </span>
-                </div>
+                    <div className="relative z-10 space-y-2">
+                      <h3 className="font-display text-4xl font-extrabold uppercase leading-none text-ivory group-hover:text-orange transition-colors">
+                        {node.activity.name}
+                      </h3>
+                      <p className="text-sm leading-snug text-ivory/80">
+                        {node.activity.tagline}
+                      </p>
+                      <span className="inline-flex items-center gap-1.5 pt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-sand">
+                        View Activity →
+                      </span>
+                    </div>
+                  </>
+                )}
               </Link>
             </div>
           ))}
@@ -511,9 +558,28 @@ export function MapTrailSection() {
       </div>
 
       {/* Bottom HUD Bar */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 mx-auto flex max-w-[1440px] items-center justify-between px-5 font-mono text-[10px] uppercase tracking-[0.2em] text-sand/75 sm:px-8 lg:px-12">
-        <span>Scroll along the trail · Tap a card to open</span>
-        <span className="hidden sm:inline text-orange">Near Shambhala Farms, Palghar</span>
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-5 font-mono text-[10px] uppercase tracking-[0.2em] text-sand/75 sm:px-8 lg:px-12">
+        <span className="hidden md:inline">Scroll along the trail · Tap a card to open</span>
+        <button
+          type="button"
+          onClick={handleSkipSection}
+          className="pointer-events-auto mx-auto md:mx-0 inline-flex items-center gap-1 border border-sand/15 bg-charcoal/50 px-2.5 py-1 text-[9px] tracking-[0.18em] text-sand/45 transition-colors hover:border-sand/35 hover:text-ivory/80 cursor-pointer"
+        >
+          Skip this section ↓
+        </button>
+        {siteConfig.location.mapsUrl ? (
+          <a
+            href={siteConfig.location.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pointer-events-auto hidden sm:inline-flex items-center gap-1 text-orange hover:underline"
+          >
+            Near Shambhala Farms, Palghar
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
+        ) : (
+          <span className="hidden sm:inline text-orange">Near Shambhala Farms, Palghar</span>
+        )}
       </div>
     </section>
   );

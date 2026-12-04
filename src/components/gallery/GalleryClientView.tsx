@@ -1,10 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import { Expand } from "lucide-react";
+import { Camera } from "lucide-react";
 import { galleryCollection, type MediaAsset } from "@/config/media";
-import { LightboxModal } from "@/components/ui/LightboxModal";
+import { useComingSoonModal } from "@/components/ui/ComingSoonModalContext";
 
 const filterOptions: { label: string; value: "all" | MediaAsset["category"] }[] = [
   { label: "All", value: "all" },
@@ -18,7 +17,7 @@ const filterOptions: { label: string; value: "all" | MediaAsset["category"] }[] 
 
 export function GalleryClientView() {
   const [filter, setFilter] = useState<string>("all");
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const { openComingSoon } = useComingSoonModal();
 
   const visibleItems =
     filter === "all"
@@ -42,10 +41,7 @@ export function GalleryClientView() {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => {
-                  setFilter(opt.value);
-                  setLightboxIdx(null);
-                }}
+                onClick={() => setFilter(opt.value)}
                 className={`border px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                   active
                     ? "border-orange bg-orange text-charcoal font-bold"
@@ -58,54 +54,72 @@ export function GalleryClientView() {
           })}
         </div>
 
-        <span className="font-mono text-[11px] text-sand/75">
-          {visibleItems.length} {visibleItems.length === 1 ? "photo" : "photos"}
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sand/75">
+          {visibleItems.length} {visibleItems.length === 1 ? "slot" : "slots"} · Coming Soon
         </span>
       </div>
 
-      {/* Gallery Grid */}
+      {/* Frosted Glass Blur Coming Soon Grid */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visibleItems.map((asset, idx) => (
           <button
             key={asset.id}
             type="button"
-            data-cursor="VIEW"
-            onClick={() => setLightboxIdx(idx)}
-            aria-label={`Open full screen: ${asset.alt}`}
-            className="group relative aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-charcoal-card text-left cursor-pointer"
+            onClick={() =>
+              openComingSoon({
+                activity: asset.category.replace("-", " "),
+                source: `gallery_${asset.id}`,
+              })
+            }
+            aria-label={`${asset.category.replace("-", " ")} — Coming Soon`}
+            className="group relative aspect-[4/3] w-full overflow-hidden border border-ivory/15 bg-charcoal-card/70 text-left cursor-pointer transition-colors hover:border-orange/60"
           >
-            <Image
-              src={asset.src}
-              alt={asset.alt}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            {/* Ambient refracted colour blobs behind glass pane */}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute -top-10 ${
+                idx % 2 === 0 ? "-left-10" : "-right-10"
+              } h-44 w-44 rounded-full bg-orange/20 blur-3xl transition-transform duration-700 group-hover:scale-125`}
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-transparent opacity-70 group-hover:opacity-95 transition-opacity"
+              className={`pointer-events-none absolute -bottom-12 ${
+                idx % 2 === 0 ? "-right-8" : "-left-8"
+              } h-48 w-48 rounded-full bg-olive/60 blur-3xl`}
             />
-            <div className="absolute right-3.5 top-3.5 flex h-9 w-9 items-center justify-center border border-ivory/30 bg-charcoal/75 text-ivory opacity-0 transition-opacity group-hover:opacity-100">
-              <Expand className="h-4 w-4" />
-            </div>
-            <div className="absolute inset-x-0 bottom-0 p-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-orange">
-                {asset.category.replace("-", " ")}
-              </span>
-              <p className="mt-1 text-xs font-medium text-ivory line-clamp-2">
-                {asset.alt}
+
+            {/* Frosted glass blur layer */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-ivory/[0.06] bg-gradient-to-br from-ivory/[0.12] via-ivory/[0.03] to-transparent backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+            />
+
+            {/* Top category tag */}
+            <div className="relative z-10 flex h-full flex-col justify-between p-5">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 border border-ivory/15 bg-charcoal/45 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-orange backdrop-blur-md">
+                  {asset.category.replace("-", " ")}
+                </span>
+                <Camera className="h-4 w-4 text-sand/60 transition-colors group-hover:text-orange" />
+              </div>
+
+              {/* Centered Coming Soon label */}
+              <div className="my-auto flex flex-col items-center text-center">
+                <span className="border border-ivory/20 bg-ivory/10 px-5 py-2.5 font-display text-2xl font-extrabold uppercase tracking-[0.08em] text-ivory backdrop-blur-md transition-colors group-hover:border-orange/60 group-hover:text-orange sm:text-3xl">
+                  Coming Soon
+                </span>
+                <span className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-sand/80">
+                  Real On-Site Visuals Dropping Soon
+                </span>
+              </div>
+
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/55">
+                Tap to get notified
               </p>
             </div>
           </button>
         ))}
       </div>
-
-      <LightboxModal
-        items={visibleItems}
-        activeIndex={lightboxIdx}
-        onClose={() => setLightboxIdx(null)}
-        onNavigate={(idx) => setLightboxIdx(idx)}
-      />
     </div>
   );
 }

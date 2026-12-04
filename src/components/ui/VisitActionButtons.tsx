@@ -2,12 +2,15 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { MessageCircle, Phone, ArrowUpRight, Info } from "lucide-react";
+import { Phone, ArrowUpRight, Info } from "lucide-react";
 import { getPhoneHref, getWhatsAppUrl } from "@/config/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 interface VisitActionButtonsProps {
   message?: string;
   variant?: "default" | "compact";
+  tone?: "dark" | "light";
+  fullWidth?: boolean;
   className?: string;
 }
 
@@ -19,25 +22,35 @@ interface VisitActionButtonsProps {
 export function VisitActionButtons({
   message = "Hi Shambhala Adventures, I would like to enquire about visiting and booking activities in Palghar.",
   variant = "default",
+  tone = "dark",
+  fullWidth = false,
   className = "",
 }: VisitActionButtonsProps) {
   const [notice, setNotice] = useState<string | null>(null);
   const whatsappUrl = getWhatsAppUrl(message);
   const phoneHref = getPhoneHref();
+  const isLight = tone === "light";
+  const secondaryBtnClass = isLight
+    ? "border-charcoal/20 text-charcoal hover:border-orange hover:text-orange"
+    : "border-sand/30 text-ivory hover:border-orange hover:text-orange";
 
-  const btnPadding = variant === "compact" ? "px-3.5 py-2 text-[11px]" : "px-5 py-3 text-xs";
+  const btnPadding = variant === "compact" ? "px-3.5 py-2.5 text-[11px]" : "px-5 py-3 text-xs";
+  const layoutClass = fullWidth
+    ? "grid grid-cols-1 gap-3 sm:grid-cols-2"
+    : "flex flex-wrap items-center gap-3";
+  const itemWidthClass = fullWidth ? "w-full justify-center" : "";
 
   return (
     <div className={`space-y-3 ${className}`}>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className={layoutClass}>
         {whatsappUrl ? (
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 bg-[#25D366] font-bold uppercase tracking-[0.14em] text-charcoal transition-transform hover:-translate-y-0.5 ${btnPadding}`}
+            className={`inline-flex items-center gap-2 bg-[#25D366] font-bold uppercase tracking-[0.14em] text-charcoal transition-transform hover:-translate-y-0.5 ${itemWidthClass} ${btnPadding}`}
           >
-            <MessageCircle className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4 shrink-0" />
             WhatsApp Enquiry
           </a>
         ) : (
@@ -48,9 +61,9 @@ export function VisitActionButtons({
                 "Use the online enquiry form below and our team will reply on WhatsApp to confirm your booking."
               )
             }
-            className={`inline-flex items-center gap-2 border border-sand/30 bg-olive/80 font-bold uppercase tracking-[0.14em] text-ivory transition-colors hover:border-orange cursor-pointer ${btnPadding}`}
+            className={`inline-flex items-center gap-2 border border-sand/30 bg-olive/80 font-bold uppercase tracking-[0.14em] text-ivory transition-colors hover:border-orange cursor-pointer ${itemWidthClass} ${btnPadding}`}
           >
-            <MessageCircle className="h-4 w-4 text-orange" />
+            <WhatsAppIcon className="h-4 w-4 shrink-0 text-orange" />
             WhatsApp Enquiry
           </button>
         )}
@@ -58,9 +71,9 @@ export function VisitActionButtons({
         {phoneHref ? (
           <a
             href={phoneHref}
-            className={`inline-flex items-center gap-2 border border-sand/30 font-bold uppercase tracking-[0.14em] text-ivory transition-colors hover:border-orange hover:text-orange ${btnPadding}`}
+            className={`inline-flex items-center gap-2 border font-bold uppercase tracking-[0.14em] transition-colors ${secondaryBtnClass} ${itemWidthClass} ${btnPadding}`}
           >
-            <Phone className="h-4 w-4" />
+            <Phone className="h-4 w-4 shrink-0" />
             Call Now
           </a>
         ) : (
@@ -71,9 +84,9 @@ export function VisitActionButtons({
                 "Share your number in the Plan Your Visit form and our team will call you back shortly."
               )
             }
-            className={`inline-flex items-center gap-2 border border-sand/30 font-bold uppercase tracking-[0.14em] text-ivory transition-colors hover:border-orange hover:text-orange cursor-pointer ${btnPadding}`}
+            className={`inline-flex items-center gap-2 border font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer ${secondaryBtnClass} ${itemWidthClass} ${btnPadding}`}
           >
-            <Phone className="h-4 w-4 text-sand" />
+            <Phone className={`h-4 w-4 shrink-0 ${isLight ? "text-olive" : "text-sand"}`} />
             Call Enquiry
           </button>
         )}

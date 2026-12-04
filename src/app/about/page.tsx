@@ -13,7 +13,7 @@ export const metadata = buildPageMetadata({
   description:
     "Discover the vision, philosophy, and outdoor adventure culture behind Shambhala Adventures near Shambhala Farms, Palghar, Maharashtra.",
   path: "/about",
-  image: "/images/shambhala-grounds.jpg",
+  image: "/images/cafe-garden-poster.png",
 });
 
 const coreValues = [
@@ -85,7 +85,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-6">
             <ImageMaskReveal>
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <div className="relative mx-auto aspect-[3/4] w-full max-w-[440px] overflow-hidden">
                 <Image
                   src={mediaAssets.groupExperience.src}
                   alt={mediaAssets.groupExperience.alt}

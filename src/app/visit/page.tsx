@@ -75,8 +75,8 @@ export default function VisitPage() {
                         Near Shambhala Farms, Palghar
                       </p>
                       <p className="mt-2 max-w-md text-sm text-ivory/75">
-                        Message us on WhatsApp or send an enquiry and our team will share the
-                        exact Google Maps pin and arrival directions for your route.
+                        Open our verified Google Maps pin for turn-by-turn directions from
+                        Palghar, Boisar, Vasai-Virar, Thane, and Mumbai.
                       </p>
                     </div>
                     <Compass className="h-8 w-8 text-sand/70 shrink-0" />
@@ -142,7 +142,18 @@ export default function VisitPage() {
                     <span className="block font-mono text-[10px] uppercase tracking-wider text-sand">
                       Address
                     </span>
-                    <span>{siteConfig.location.fullAddress}</span>
+                    <span className="block">{siteConfig.location.fullAddress}</span>
+                    {siteConfig.location.mapsUrl && (
+                      <a
+                        href={siteConfig.location.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-1.5 inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider text-orange hover:underline"
+                      >
+                        Open in Google Maps
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
 

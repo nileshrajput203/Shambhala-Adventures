@@ -9,10 +9,20 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/"],
       },
-      // Explicit GEO allowance for AI answer & search engines
+      // Explicit GEO allowance for search & AI answer engines while protecting /api/
       {
-        userAgent: ["GPTBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Googlebot"],
+        userAgent: [
+          "Googlebot",
+          "Google-Extended",
+          "GPTBot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "ClaudeBot",
+          "PerplexityBot",
+          "Applebot-Extended",
+        ],
         allow: "/",
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${siteConfig.domain}/sitemap.xml`,

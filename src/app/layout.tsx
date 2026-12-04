@@ -9,7 +9,7 @@ import { Preloader } from "@/components/layout/Preloader";
 import { ComingSoonModalProvider } from "@/components/ui/ComingSoonModalContext";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { AnalyticsScript } from "@/components/seo/AnalyticsScript";
-import { buildLocalBusinessSchema } from "@/lib/seo";
+import { buildLocalBusinessSchema, buildWebSiteSchema } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 
 const barlowCondensed = Barlow_Condensed({
@@ -68,6 +68,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-charcoal text-ivory font-sans">
         <AnalyticsScript />
         <StructuredData data={buildLocalBusinessSchema()} />
+        <StructuredData data={buildWebSiteSchema()} />
         <Preloader />
         <ComingSoonModalProvider>
           <SmoothScrolling>

@@ -44,13 +44,19 @@ const polaroidSlides: Slide[] = [
 
 export function PolaroidShowcaseSection() {
   return (
-    <section aria-label="Shambhala Snapshot Line" className="bg-ivory">
+    <section aria-label="Shambhala Snapshot Line" className="relative border-t border-olive/15 bg-ivory">
+      <div className="pointer-events-none absolute inset-x-0 top-6 z-10 flex justify-center px-4">
+        <span className="border border-olive/25 bg-ivory/90 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-orange backdrop-blur-sm">
+          Coming Soon
+        </span>
+      </div>
       <PolaroidLineCarousel
         slides={polaroidSlides}
         height="clamp(520px, 76svh, 680px)"
         background="#F8F6EF"
         ink="#0B0B0B"
         string="#8a7f72"
+        overlayLabel="Coming Soon"
         className="sh-topo-light"
         ariaLabel="Shambhala Adventures polaroid line carousel"
       />

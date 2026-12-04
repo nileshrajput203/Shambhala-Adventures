@@ -58,7 +58,7 @@ export default function AdventuresOverviewPage() {
                     <Link
                       href={`/adventures/${activity.slug}`}
                       data-cursor="EXPLORE"
-                      className="group relative block aspect-[4/3] w-full overflow-hidden bg-olive/10"
+                      className="group relative mx-auto block aspect-[3/4] w-full max-w-[440px] overflow-hidden bg-olive/10"
                     >
                       <Image
                         src={activity.heroImage.src}

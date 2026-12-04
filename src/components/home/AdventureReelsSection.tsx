@@ -1,56 +1,18 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Film,
-  Play,
-} from "lucide-react";
+import { ArrowUpRight, Film, Volume2, VolumeX } from "lucide-react";
 import { reelsCollection } from "@/config/media";
-import { SplitTextReveal } from "@/components/motion/GsapEngine";
+import { SplitTextReveal, usePrefersReducedMotion } from "@/components/motion/GsapEngine";
+import { useComingSoonModal } from "@/components/ui/ComingSoonModalContext";
 
-/** Compute signed cyclic offset in [-half, +half] for smooth centered wrap-around. */
-function getCyclicOffset(index: number, activeIndex: number, total: number): number {
-  let diff = index - activeIndex;
-  const half = Math.floor(total / 2);
-  if (diff > half) diff -= total;
-  if (diff < -half) diff += total;
-  return diff;
-}
+const DISPLAY_REELS = reelsCollection.slice(0, 5);
 
 export function AdventureReelsSection() {
-  const total = reelsCollection.length;
-  const [navState, setNavState] = useState({ index: 2, prev: 2 });
-  const pointerStartX = useRef<number | null>(null);
-
-  const activeIndex = navState.index;
-
-  const goTo = (nextIndex: number) => {
-    setNavState((curr) => ({
-      index: (nextIndex + total) % total,
-      prev: curr.index,
-    }));
-  };
-
-  const goPrev = () => goTo(activeIndex - 1);
-  const goNext = () => goTo(activeIndex + 1);
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    pointerStartX.current = e.clientX;
-  };
-
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (pointerStartX.current === null) return;
-    const delta = e.clientX - pointerStartX.current;
-    pointerStartX.current = null;
-    if (Math.abs(delta) > 48) {
-      if (delta < 0) goNext();
-      else goPrev();
-    }
-  };
+  const [unmutedId, setUnmutedId] = useState<string | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const { openComingSoon } = useComingSoonModal();
 
   return (
     <section
@@ -71,166 +33,107 @@ export function AdventureReelsSection() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-            <Link
-              href="/gallery"
-              className="inline-flex h-11 items-center gap-2 border border-olive/25 bg-ivory px-5 text-xs font-bold uppercase tracking-[0.16em] text-charcoal transition-colors hover:border-orange hover:bg-orange"
-            >
-              View Gallery
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous reel"
-              className="inline-flex h-11 w-11 items-center justify-center border border-olive/25 bg-ivory text-charcoal transition-colors hover:border-orange hover:bg-orange hover:text-charcoal cursor-pointer"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next reel"
-              className="inline-flex h-11 w-11 items-center justify-center border border-olive/25 bg-ivory text-charcoal transition-colors hover:border-orange hover:bg-orange hover:text-charcoal cursor-pointer"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
+          <Link
+            href="/gallery"
+            className="inline-flex h-11 items-center gap-2 self-start border border-olive/25 bg-ivory px-5 text-xs font-bold uppercase tracking-[0.16em] text-charcoal transition-colors hover:border-orange hover:bg-orange sm:self-auto"
+          >
+            View Gallery
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
 
-      {/* Horizontal 9:16 Blank Grey Reel Stage */}
-      <div
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        className="relative mt-10 flex h-[430px] w-full items-center justify-center select-none touch-pan-y sm:mt-12 sm:h-[500px] lg:h-[550px]"
-      >
-        {reelsCollection.map((reel, index) => {
-          const offset = getCyclicOffset(index, activeIndex, total);
-          const prevOffset = getCyclicOffset(index, navState.prev, total);
-          const absOffset = Math.abs(offset);
-          const isCenter = offset === 0;
-          const isVisible = absOffset <= 3;
+      {/* Full-bleed 5-Card 9:16 Grid touching side walls (no side scrolling, no text overlays) */}
+      <div className="mt-10 grid w-full grid-cols-2 items-center gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-4 xl:gap-5">
+          {DISPLAY_REELS.map((reel, idx) => {
+            const isCenter = idx === 2;
+            const responsiveVisibility =
+              idx === 0 || idx === 4 ? "sm:hidden lg:block" : "";
+            const mobileHideFifth = idx === 4 ? "hidden" : "";
+            const isMuted = unmutedId !== reel.id;
 
-          if (!isVisible) return null;
+            if (reel.videoSrc) {
+              return (
+                <div
+                  key={reel.id}
+                  className={`group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-charcoal ${mobileHideFifth} ${responsiveVisibility} ${
+                    isCenter
+                      ? "shadow-[0_24px_60px_-15px_rgba(11,11,11,0.38)] ring-1 ring-charcoal/20 sm:scale-[1.06] sm:z-10"
+                      : "border border-charcoal/15 shadow-lg"
+                  }`}
+                >
+                  <video
+                    src={reel.videoSrc}
+                    autoPlay={!reducedMotion}
+                    loop
+                    muted={isMuted}
+                    playsInline
+                    preload="metadata"
+                    aria-label={reel.title}
+                    className="h-full w-full object-cover"
+                  />
 
-          const didWrap = Math.abs(offset - prevOffset) > 2;
-          const scale = isCenter ? 1 : 0.91;
-          const opacity = isCenter ? 1 : absOffset <= 2 ? 0.96 : 0.85;
-          const zIndex = 30 - absOffset * 5;
-
-          return (
-            <div
-              key={reel.id}
-              style={{
-                transform: `translateX(calc(${offset} * var(--reel-step, 308px))) scale(${scale})`,
-                opacity,
-                zIndex,
-              }}
-              className={`absolute [--reel-step:228px] sm:[--reel-step:272px] lg:[--reel-step:308px] ${
-                didWrap
-                  ? "transition-none"
-                  : "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              }`}
-            >
-              <article
-                className={`group relative aspect-[9/16] w-[228px] overflow-hidden rounded-2xl sm:w-[270px] lg:w-[304px] ${
-                  isCenter
-                    ? "bg-[#CCCCC6] shadow-[0_24px_60px_-15px_rgba(11,11,11,0.28)] ring-1 ring-charcoal/15"
-                    : "border border-charcoal/15 bg-[#D8D8D3] shadow-md"
-                }`}
-              >
-                {/* Top row: activity tag + circular Shambhala badge */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-3.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-charcoal/80 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ivory">
-                    <span className="h-1.5 w-1.5 rounded-full bg-orange" />
-                    {reel.tag}
-                  </span>
-
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-ivory font-display text-xs font-extrabold tracking-tight text-charcoal shadow-sm"
-                  >
-                    SA
-                  </span>
-                </div>
-
-                {/* Center Reel Play Indicator */}
-                {isCenter ? (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 flex items-center justify-center"
-                  >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-charcoal/15 bg-ivory/80 text-charcoal shadow-sm">
-                      <Play className="h-4 w-4 fill-current translate-x-0.5" />
-                    </span>
-                  </div>
-                ) : (
                   <button
                     type="button"
-                    onClick={() => goTo(index)}
-                    aria-label={`Focus reel: ${reel.title}`}
-                    className="absolute inset-0 flex items-center justify-center cursor-pointer"
+                    onClick={() => setUnmutedId(isMuted ? reel.id : null)}
+                    aria-label={isMuted ? "Unmute video" : "Mute video"}
+                    className="absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-full bg-charcoal/70 text-ivory backdrop-blur-sm transition-colors hover:bg-orange hover:text-charcoal cursor-pointer"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/15 bg-ivory/75 text-charcoal opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      <Play className="h-4 w-4 fill-current translate-x-0.5" />
-                    </span>
+                    {isMuted ? (
+                      <VolumeX className="h-3.5 w-3.5" />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5" />
+                    )}
                   </button>
-                )}
-
-                {/* Bottom info & action */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 text-charcoal">
-                  <p className="font-display text-xl font-bold uppercase leading-tight tracking-tight sm:text-2xl">
-                    {reel.title}
-                  </p>
-                  <p className="mt-1 text-xs leading-snug text-charcoal/75 line-clamp-2">
-                    {reel.caption}
-                  </p>
-
-                  {isCenter && (
-                    <div className="pointer-events-auto mt-3 flex items-center justify-between gap-2 pt-1">
-                      <Link
-                        href={reel.href}
-                        className="inline-flex items-center gap-1 rounded-full bg-orange px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal transition-colors hover:bg-orange-bright"
-                      >
-                        Explore
-                        <ArrowUpRight className="h-3 w-3" />
-                      </Link>
-
-                      <button
-                        type="button"
-                        onClick={goNext}
-                        aria-label="Next reel"
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-charcoal/80 text-ivory transition-colors hover:bg-charcoal cursor-pointer"
-                      >
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  )}
                 </div>
-              </article>
-            </div>
-          );
-        })}
-      </div>
+              );
+            }
 
-      {/* Reel Dots */}
-      <div className="mt-6 flex items-center justify-center gap-2">
-        {reelsCollection.map((reel, idx) => {
-          const active = idx === activeIndex;
-          return (
-            <button
-              key={reel.id}
-              type="button"
-              onClick={() => goTo(idx)}
-              aria-label={`View ${reel.title}`}
-              aria-current={active ? "true" : undefined}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                active ? "w-7 bg-orange" : "w-2 bg-olive/25 hover:bg-olive/50"
-              }`}
-            />
-          );
-        })}
+            return (
+              <button
+                key={reel.id}
+                type="button"
+                onClick={() =>
+                  openComingSoon({
+                    activity: reel.tag,
+                    source: `reel_coming_soon_${reel.id}`,
+                  })
+                }
+                aria-label={`${reel.tag} video coming soon`}
+                className={`group relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-ivory/20 bg-charcoal-card/85 text-center cursor-pointer transition-colors hover:border-orange/60 ${mobileHideFifth} ${responsiveVisibility} ${
+                  isCenter
+                    ? "shadow-[0_24px_60px_-15px_rgba(11,11,11,0.38)] sm:scale-[1.06] sm:z-10"
+                    : "shadow-lg"
+                }`}
+              >
+                {/* Ambient refracted colour blobs behind glass pane */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -top-10 ${
+                    idx % 2 === 0 ? "-left-10" : "-right-10"
+                  } h-40 w-40 rounded-full bg-orange/25 blur-3xl transition-transform duration-700 group-hover:scale-125`}
+                />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -bottom-12 ${
+                    idx % 2 === 0 ? "-right-8" : "-left-8"
+                  } h-44 w-44 rounded-full bg-olive/70 blur-3xl`}
+                />
+
+                {/* Frosted glass blur layer */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-ivory/[0.06] bg-gradient-to-br from-ivory/[0.12] via-ivory/[0.03] to-transparent backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+                />
+
+                <div className="relative z-10 flex h-full flex-col items-center justify-center p-4">
+                  <span className="border border-ivory/25 bg-ivory/10 px-4 py-2 font-display text-xl font-extrabold uppercase tracking-[0.08em] text-ivory backdrop-blur-md transition-colors group-hover:border-orange/60 group-hover:text-orange sm:text-2xl">
+                    Coming Soon
+                  </span>
+                </div>
+              </button>
+            );
+          })}
       </div>
     </section>
   );

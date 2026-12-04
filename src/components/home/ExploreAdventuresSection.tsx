@@ -10,23 +10,24 @@ import { useComingSoonModal } from "@/components/ui/ComingSoonModalContext";
 export function ExploreAdventuresSection() {
   const [activeSlug, setActiveSlug] = useState<string>(phase1Activities[0].slug);
   const { openComingSoon } = useComingSoonModal();
+
   const activeActivity =
     phase1Activities.find((a) => a.slug === activeSlug) ?? phase1Activities[0];
 
   return (
     <section
       id="adventures"
-      className="relative bg-charcoal py-20 text-ivory sm:py-28 lg:py-32 sh-grain"
+      className="relative border-t border-olive/10 bg-ivory py-14 text-charcoal sm:py-16 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-0 lg:pt-20 lg:pb-8 sh-topo-light"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="flex flex-col gap-6 border-b border-sand/20 pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-4 border-b border-olive/20 pb-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8 lg:pb-5">
           <div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-orange">
                 Outdoor Arenas
               </span>
-              <span className="inline-flex items-center gap-1.5 border border-orange/45 bg-orange/15 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-orange">
+              <span className="inline-flex items-center gap-1.5 border border-orange/45 bg-charcoal px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-orange">
                 <AlertTriangle className="h-3 w-3 animate-pulse" />
                 Coming Soon · Under Construction
               </span>
@@ -34,15 +35,15 @@ export function ExploreAdventuresSection() {
             <SplitTextReveal
               text="Four Arenas in One Location."
               as="h2"
-              className="mt-3 display-section font-extrabold text-ivory"
+              className="mt-2 font-display text-3xl font-extrabold uppercase leading-[0.94] tracking-[-0.015em] text-charcoal sm:text-4xl lg:text-[2.6rem] xl:text-5xl"
             />
           </div>
-          <div className="max-w-md space-y-3">
-            <p className="text-sm leading-relaxed text-ivory/75">
+          <div className="max-w-md space-y-2.5 lg:text-right">
+            <p className="text-xs leading-relaxed text-olive/80 sm:text-sm">
               Play team paintball across wooden cover or test your focus at target shooting,
               archery, and bowling-machine cricket — launching soon in Palghar.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4 lg:justify-end">
               <button
                 type="button"
                 onClick={() =>
@@ -51,58 +52,61 @@ export function ExploreAdventuresSection() {
                     source: "explore_adventures_header",
                   })
                 }
-                className="inline-flex items-center gap-2 bg-orange px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-charcoal hover:bg-orange-bright transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 bg-orange px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal hover:bg-orange-bright transition-colors cursor-pointer"
               >
                 Enquire Now
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
               <Link
                 href="/adventures"
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-sand hover:text-orange transition-colors"
+                className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal/80 hover:text-orange transition-colors"
               >
                 See All Activities
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Desktop Interactive Editorial Index + Sticky Visual Stage */}
-        <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
+        {/* Desktop Compact Editorial Index + Single-Viewport Dynamic Stage */}
+        <div className="mt-6 grid gap-6 lg:mt-6 lg:grid-cols-12 lg:items-stretch lg:gap-8 xl:gap-10">
           {/* Interactive Activity List */}
-          <div className="lg:col-span-6 divide-y divide-sand/15 border-b border-sand/15">
+          <div className="lg:col-span-5 flex flex-col justify-between divide-y divide-olive/15 border-b border-olive/15">
             {phase1Activities.map((activity) => {
               const isActive = activity.slug === activeActivity.slug;
               return (
                 <div
                   key={activity.id}
                   onMouseEnter={() => setActiveSlug(activity.slug)}
-                  className={`group py-7 transition-colors ${
-                    isActive ? "opacity-100" : "opacity-75 hover:opacity-100"
+                  className={`group py-4 transition-colors lg:py-3.5 xl:py-4 ${
+                    isActive ? "opacity-100" : "opacity-80 hover:opacity-100"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => setActiveSlug(activity.slug)}
-                      className="text-left cursor-pointer"
+                      className="min-w-0 flex-1 text-left cursor-pointer"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-baseline gap-2.5">
                         <span
-                          className={`font-mono text-xs font-bold ${
-                            isActive ? "text-orange" : "text-sand/70"
+                          className={`font-mono text-xs font-bold shrink-0 ${
+                            isActive ? "text-orange" : "text-olive/55"
                           }`}
                         >
                           {activity.indexLabel}
                         </span>
                         <h3
-                          className={`font-display text-3xl font-extrabold uppercase tracking-tight transition-colors sm:text-4xl lg:text-5xl ${
-                            isActive ? "text-orange" : "text-ivory group-hover:text-sand"
+                          className={`font-display text-2xl font-extrabold uppercase tracking-tight transition-colors sm:text-3xl xl:text-[2.35rem] leading-none ${
+                            isActive ? "text-orange" : "text-charcoal group-hover:text-olive"
                           }`}
                         >
                           {activity.name}
                         </h3>
                       </div>
+                      <p className="mt-1 hidden truncate pl-7 text-xs text-olive/70 lg:block">
+                        {activity.tagline}
+                      </p>
                     </button>
 
                     <button
@@ -114,37 +118,36 @@ export function ExploreAdventuresSection() {
                         })
                       }
                       aria-label={`Enquire about ${activity.name}`}
-                      className={`mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center border transition-all cursor-pointer ${
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center border transition-colors cursor-pointer xl:h-10 xl:w-10 ${
                         isActive
                           ? "border-orange bg-orange text-charcoal"
-                          : "border-sand/25 text-ivory hover:border-orange hover:text-orange"
+                          : "border-olive/25 text-charcoal hover:border-orange hover:text-orange"
                       }`}
                     >
-                      <ArrowUpRight className="h-5 w-5" />
+                      <ArrowUpRight className="h-4 w-4" />
                     </button>
                   </div>
 
-                  {/* Mobile Preview Image + Always-Clear Info */}
+                  {/* Mobile Accordion Details + Inline Blank Grey Preview */}
                   <div
-                    className={`mt-4 space-y-4 overflow-hidden transition-all duration-300 ${
-                      isActive ? "block" : "hidden lg:block lg:max-h-0 lg:opacity-0 lg:mt-0"
+                    className={`mt-4 space-y-3 overflow-hidden lg:hidden ${
+                      isActive ? "block" : "hidden"
                     }`}
                   >
-                    <p className="text-sm leading-relaxed text-ivory/80 sm:text-base">
+                    <p className="text-sm leading-relaxed text-olive/85">
                       {activity.summary}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {activity.highlights.map((tag) => (
                         <span
                           key={tag}
-                          className="border border-sand/20 bg-olive/45 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-sand"
+                          className="border border-olive/20 bg-sand-soft/35 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-olive"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
 
-                    {/* Mobile Inline Blank Grey Preview */}
                     <button
                       type="button"
                       onClick={() =>
@@ -154,7 +157,7 @@ export function ExploreAdventuresSection() {
                         })
                       }
                       aria-label={`Enquire about ${activity.name}`}
-                      className="relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-[#D8D8D3] lg:hidden cursor-pointer"
+                      className="relative block aspect-[4/3] w-full overflow-hidden border border-olive/20 bg-[#D8D8D3] cursor-pointer"
                     />
 
                     <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -173,7 +176,7 @@ export function ExploreAdventuresSection() {
                       </button>
                       <Link
                         href={`/adventures/${activity.slug}`}
-                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-sand hover:text-orange transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-olive hover:text-orange transition-colors"
                       >
                         Explore {activity.shortTitle}
                         <ArrowUpRight className="h-4 w-4" />
@@ -185,8 +188,8 @@ export function ExploreAdventuresSection() {
             })}
           </div>
 
-          {/* Desktop Sticky Dynamic Stage */}
-          <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-28">
+          {/* Desktop Single-Screen Dynamic Stage */}
+          <div className="hidden lg:flex lg:col-span-7 lg:flex-col lg:justify-between border border-olive/20 bg-ivory">
             <button
               type="button"
               onClick={() =>
@@ -196,35 +199,79 @@ export function ExploreAdventuresSection() {
                 })
               }
               data-cursor="ENQUIRE"
-              className="group relative block aspect-[4/3] w-full overflow-hidden border border-sand/20 bg-[#D8D8D3] text-left cursor-pointer"
+              className="group relative block h-[220px] xl:h-[260px] 2xl:h-[300px] w-full overflow-hidden border-b border-olive/20 bg-[#D8D8D3] text-left cursor-pointer"
             >
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/25 to-transparent"
               />
-              <div className="absolute top-5 left-5 inline-flex items-center gap-1.5 border border-orange/50 bg-charcoal/85 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-orange">
+              <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 border border-orange/50 bg-charcoal/85 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-orange">
                 <AlertTriangle className="h-3 w-3 animate-pulse" />
                 Coming Soon
               </div>
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-7">
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 xl:p-6">
                 <div>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-orange">
                     <Crosshair className="h-3.5 w-3.5" />
-                    Arena {activeActivity.indexLabel}
+                    Arena {activeActivity.indexLabel} · {activeActivity.name}
                   </span>
-                  <p className="mt-1 font-display text-3xl font-extrabold uppercase text-ivory">
+                  <p className="mt-1 font-display text-2xl font-extrabold uppercase leading-tight text-ivory xl:text-3xl">
                     {activeActivity.tagline}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 bg-orange px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal transition-colors group-hover:bg-orange-bright">
+                <span className="inline-flex shrink-0 items-center gap-1.5 bg-orange px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal transition-colors group-hover:bg-orange-bright">
                   Enquire Now
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
             </button>
-            <p className="mt-2.5 font-mono text-[11px] text-sand/65">
-              {activeActivity.heroImage.caption}
-            </p>
+
+            {/* Active Arena Details & Quick Actions */}
+            <div className="flex flex-1 flex-col justify-between gap-3 p-4 xl:p-5">
+              <div className="space-y-2.5">
+                <p className="text-sm leading-relaxed text-olive/85">
+                  {activeActivity.summary}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {activeActivity.highlights.map((tag) => (
+                    <span
+                      key={tag}
+                      className="border border-olive/20 bg-sand-soft/35 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-olive"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-olive/15 pt-3">
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openComingSoon({
+                        activity: activeActivity.name,
+                        source: `explore_item_enquire_${activeActivity.slug}`,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 bg-orange px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal hover:bg-orange-bright transition-colors cursor-pointer"
+                  >
+                    Enquire Now
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
+                  <Link
+                    href={`/adventures/${activeActivity.slug}`}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-olive hover:text-orange transition-colors"
+                  >
+                    Explore {activeActivity.shortTitle}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+                <p className="hidden font-mono text-[10px] text-olive/60 xl:block">
+                  {activeActivity.heroImage.caption}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -66,7 +66,9 @@ export const siteConfig: SiteConfig = {
     fullAddress: "Near Shambhala Farms, Palghar, Maharashtra, India",
     regionServed: ["Palghar", "Mumbai", "Thane", "Vasai-Virar", "Boisar"],
     coordinatesLabel: "PALGHAR · MAHARASHTRA · NEAR SHAMBHALA FARMS",
-    mapsUrl: cleanEnv(process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL),
+    mapsUrl:
+      cleanEnv(process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL) ??
+      "https://maps.app.goo.gl/DjfR8N7P9ehE4iu97",
     mapsEmbedUrl: cleanEnv(process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL),
   },
   contact: {
