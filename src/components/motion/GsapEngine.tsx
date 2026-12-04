@@ -28,25 +28,27 @@ export function usePrefersReducedMotion(): boolean {
   );
 }
 
-const subscribeDesktop = (callback: () => void) => {
-  const mq = window.matchMedia("(min-width: 1024px)");
+const subscribeCoarseOrMobile = (callback: () => void) => {
+  const mq = window.matchMedia("(max-width: 767px), (pointer: coarse)");
   mq.addEventListener("change", callback);
   return () => mq.removeEventListener("change", callback);
 };
 
-const getDesktopSnapshot = () =>
-  window.matchMedia("(min-width: 1024px)").matches;
+const getCoarseOrMobileSnapshot = () =>
+  window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
 
-const getServerDesktopSnapshot = () => true;
+export function useIsMobileOrCoarse(): boolean {
+  return useSyncExternalStore(
+    subscribeCoarseOrMobile,
+    getCoarseOrMobileSnapshot,
+    getServerReducedMotionSnapshot
+  );
+}
 
 export function SmoothScrolling({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<LenisRef>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const isDesktop = useSyncExternalStore(
-    subscribeDesktop,
-    getDesktopSnapshot,
-    getServerDesktopSnapshot
-  );
+  const isMobileOrCoarse = useIsMobileOrCoarse();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export function SmoothScrolling({ children }: { children: React.ReactNode }) {
   }, [pathname, reducedMotion]);
 
   useEffect(() => {
-    if (reducedMotion || !isDesktop) return;
+    if (reducedMotion || isMobileOrCoarse) return;
 
     const update = (time: number) => {
       lenisRef.current?.lenis?.raf(time * 1000);
@@ -85,9 +87,9 @@ export function SmoothScrolling({ children }: { children: React.ReactNode }) {
       window.clearTimeout(refreshId);
       gsap.ticker.remove(update);
     };
-  }, [reducedMotion, isDesktop]);
+  }, [reducedMotion, isMobileOrCoarse]);
 
-  if (reducedMotion || !isDesktop) {
+  if (reducedMotion || isMobileOrCoarse) {
     return <>{children}</>;
   }
 

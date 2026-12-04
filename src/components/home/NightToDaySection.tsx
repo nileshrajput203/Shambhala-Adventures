@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, MapPin, Navigation } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { usePrefersReducedMotion } from "@/components/motion/GsapEngine";
+import { useIsMobileOrCoarse, usePrefersReducedMotion } from "@/components/motion/GsapEngine";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -311,6 +311,7 @@ export function NightToDaySection() {
   const botGradRefs = useRef<(SVGLinearGradientElement | null)[]>([]);
 
   const reducedMotion = usePrefersReducedMotion();
+  const isMobileOrCoarse = useIsMobileOrCoarse();
 
   const tearStateRef = useRef({
     W: 0,
@@ -456,50 +457,27 @@ export function NightToDaySection() {
 
       const root = sectionRef.current;
       const clock = { minutes: 315 };
-      const media = gsap.matchMedia();
 
-      const buildNightToDay = (isDesktop: boolean) => {
-        const tl = gsap.timeline(
-          isDesktop
-            ? {
-                scrollTrigger: {
-                  trigger: root,
-                  start: "top top",
-                  end: "+=2100",
-                  pin: true,
-                  scrub: 1,
-                  anticipatePin: 1,
-                  refreshPriority: 1,
-                  invalidateOnRefresh: true,
-                  onUpdate: (self) => {
-                    // Tear opens straight from the middle the moment the rising sun hits center (0.44 -> 0.84)
-                    const nextProg = clamp01((self.progress - 0.44) / 0.4);
-                    if (Math.abs(nextProg - tearStateRef.current.prog) > 0.0005) {
-                      tearStateRef.current.prog = nextProg;
-                      scheduleDraw();
-                    }
-                  },
-                },
-              }
-            : {
-                scrollTrigger: {
-                  trigger: root,
-                  start: "top 75%",
-                  once: true,
-                },
-                onUpdate: () => {
-                  const nextProg = clamp01((tl.progress() - 0.44) / 0.4);
-                  if (Math.abs(nextProg - tearStateRef.current.prog) > 0.0005) {
-                    tearStateRef.current.prog = nextProg;
-                    scheduleDraw();
-                  }
-                },
-              }
-        );
-
-        if (!isDesktop) {
-          tl.timeScale(0.62);
-        }
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: "+=2100",
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          refreshPriority: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            // Tear opens straight from the middle the moment the rising sun hits center (0.44 -> 0.84)
+            const nextProg = clamp01((self.progress - 0.44) / 0.4);
+            if (Math.abs(nextProg - tearStateRef.current.prog) > 0.0005) {
+              tearStateRef.current.prog = nextProg;
+              scheduleDraw();
+            }
+          },
+        },
+      });
 
       // Phase 1: Night sky fades & moon sets cleanly
       tl.to("[data-sky-twilight]", { opacity: 1, duration: 0.28, ease: "power1.inOut" }, 0)
@@ -595,10 +573,6 @@ export function NightToDaySection() {
           },
           0.4
         );
-      };
-
-      media.add("(min-width: 1024px)", () => buildNightToDay(true));
-      media.add("(max-width: 1023px)", () => buildNightToDay(false));
 
       // Continuous living micro-motion for the hand & each individual gripping finger
       gsap.to("[data-hand-float]", {
@@ -644,7 +618,6 @@ export function NightToDaySection() {
           ease: "power3.out",
         });
       }
-      return () => media.revert();
     },
     { scope: sectionRef, dependencies: [reducedMotion, scheduleDraw] }
   );
@@ -874,7 +847,7 @@ export function NightToDaySection() {
           />
 
           {/* Upper Torn Cardstock Sheet + White Fiber Rim */}
-          <g filter={`url(#${uid}dTop)`}>
+          <g filter={isMobileOrCoarse ? undefined : `url(#${uid}dTop)`}>
             <path ref={topRimRef} fill="#ffffff" />
             <use href={`#${uid}ts`} fill={`url(#${uid}topLit)`} />
             <use
@@ -885,7 +858,7 @@ export function NightToDaySection() {
           </g>
 
           {/* Upper Ripped Edge Curled Flaps */}
-          <g filter={`url(#${uid}dFlap)`}>
+          <g filter={isMobileOrCoarse ? undefined : `url(#${uid}dFlap)`}>
             {Array.from({ length: FLAPS_PER_EDGE }, (_, k) => (
               <path
                 key={"tf" + k}
@@ -970,7 +943,7 @@ export function NightToDaySection() {
           </defs>
 
           {/* Lower Torn Cardstock Sheet + White Fiber Rim */}
-          <g filter={`url(#${uid}dBot)`}>
+          <g filter={isMobileOrCoarse ? undefined : `url(#${uid}dBot)`}>
             <path ref={botRimRef} fill="#ffffff" />
             <use href={`#${uid}bs`} fill={`url(#${uid}botLit)`} />
             <use
@@ -981,7 +954,7 @@ export function NightToDaySection() {
           </g>
 
           {/* 3D Shaded Curled Flaps along Lower Ripped Edge */}
-          <g filter={`url(#${uid}dFlap)`}>
+          <g filter={isMobileOrCoarse ? undefined : `url(#${uid}dFlap)`}>
             {Array.from({ length: FLAPS_PER_EDGE }, (_, k) => (
               <path
                 key={"bf" + k}

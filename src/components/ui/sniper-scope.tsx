@@ -11,6 +11,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Crosshair, Lock, Unlock } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -1479,6 +1480,9 @@ export function SniperScope({
   const rangeRef = useRef<HTMLSpanElement>(null);
   const magRef = useRef<HTMLSpanElement>(null);
   const zoomCtrlRef = useRef<(delta: number) => void>(() => {});
+  const fireCtrlRef = useRef<() => void>(() => {});
+  const [mobileAimLocked, setMobileAimLocked] = useState(false);
+  const mobileAimLockedRef = useRef(false);
   const hasStoppedRef = useRef(false);
   const caughtGestureRef = useRef(false);
   const lastWheelRef = useRef(0);
@@ -2000,6 +2004,10 @@ export function SniperScope({
       shake = 1;
       flash = 1;
     };
+    fireCtrlRef.current = () => {
+      sfx.unlock();
+      fire();
+    };
 
     let drag: {
       x: number;
@@ -2014,7 +2022,7 @@ export function SniperScope({
       sfx.unlock();
       if (e.pointerType === "mouse") {
         if (e.button === 0) fire();
-      } else
+      } else if (mobileAimLockedRef.current) {
         drag = {
           x: e.clientX,
           y: e.clientY,
@@ -2022,6 +2030,16 @@ export function SniperScope({
           sy: e.clientY,
           at: performance.now(),
         };
+      } else {
+        // Unlocked on mobile: allow normal vertical scrolling, or tap to fire
+        drag = {
+          x: e.clientX,
+          y: e.clientY,
+          sx: e.clientX,
+          sy: e.clientY,
+          at: performance.now(),
+        };
+      }
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "mouse") {
@@ -2030,10 +2048,10 @@ export function SniperScope({
           tgt.x = clamp((e.clientX - r.left) / r.width, 0, 1) * W;
           tgt.y = clamp((e.clientY - r.top) / r.height, 0, 1) * H;
         }
-      } else if (drag) {
+      } else if (drag && mobileAimLockedRef.current) {
         const s = scale();
-        tgt.x = clamp(tgt.x + ((e.clientX - drag.x) / s) * 1.2, 0, W);
-        tgt.y = clamp(tgt.y + ((e.clientY - drag.y) / s) * 1.2, 0, H);
+        tgt.x = clamp(tgt.x + ((e.clientX - drag.x) / s) * 1.35, 0, W);
+        tgt.y = clamp(tgt.y + ((e.clientY - drag.y) / s) * 1.35, 0, H);
         drag.x = e.clientX;
         drag.y = e.clientY;
       }
@@ -2550,7 +2568,9 @@ export function SniperScope({
         ref={rootRef}
         tabIndex={0}
         aria-label="Rifle scope. Move to aim, click or press Space to fire. Shoot the HOME plate to go home, or the RESET plate to restock the bottles."
-        className="relative h-full w-full cursor-none touch-pan-y select-none overflow-hidden bg-black outline-none"
+        className={`relative h-full w-full cursor-none select-none overflow-hidden bg-black outline-none ${
+          mobileAimLocked ? "touch-none" : "touch-pan-y"
+        } lg:touch-auto`}
         style={{ containerType: "size" }}
       >
         <canvas
@@ -2592,10 +2612,44 @@ export function SniperScope({
             <span>Bottles {left}</span>
             <span ref={timerRef} className="tabular-nums text-orange" />
           </div>
-          <p className="m-0 text-right text-[11px] sm:hidden">
-            Tap to shoot &middot; Shoot Reset
-          </p>
-          <ul className="m-0 hidden list-none flex-col items-end p-0 text-right sm:flex">
+          <div className="pointer-events-auto flex flex-col items-end gap-2 lg:hidden cursor-auto">
+            <button
+              type="button"
+              onClick={() => {
+                const next = !mobileAimLocked;
+                mobileAimLockedRef.current = next;
+                setMobileAimLocked(next);
+                if (next && sectionRef.current) {
+                  sectionRef.current.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center",
+                  });
+                }
+              }}
+              aria-pressed={mobileAimLocked}
+              className={`inline-flex min-h-[40px] items-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                mobileAimLocked
+                  ? "border-orange bg-orange text-charcoal shadow-[0_0_20px_rgba(245,124,0,0.4)]"
+                  : "border-[rgb(98,255,143)]/45 bg-black/80 text-[rgb(98,255,143)]"
+              }`}
+            >
+              {mobileAimLocked ? (
+                <>
+                  <Unlock className="h-3.5 w-3.5" />
+                  Unlock Scroll
+                </>
+              ) : (
+                <>
+                  <Lock className="h-3.5 w-3.5" />
+                  Lock Aim
+                </>
+              )}
+            </button>
+            <span className="text-[10px] text-[rgb(98,255,143)]/70">
+              {mobileAimLocked ? "Drag anywhere to aim" : "Lock aim to pan up/down"}
+            </span>
+          </div>
+          <ul className="m-0 hidden list-none flex-col items-end p-0 text-right lg:flex">
             <li>Click or Space to shoot</li>
             <li>Shoot Reset to restock the bottles</li>
             <li>Press +/- or Alt+Scroll to zoom, Shift to steady</li>
@@ -2642,17 +2696,30 @@ export function SniperScope({
           </p>
         </div>
 
-        {/* Mobile / Tablet Compact Raw Callout */}
-        <div className="pointer-events-none absolute inset-x-4 bottom-24 flex flex-col items-center gap-1.5 text-center lg:hidden">
-          <p className="font-display text-lg font-extrabold uppercase tracking-tight text-ivory sm:text-xl">
-            Hit All 8 In 6s = 10% Off* <span className="text-orange">(Prank Challenge)</span>
-          </p>
-          <div className="inline-flex items-center gap-2">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-sand">
-              No Courage? Watch
-            </span>
-            <PogoTvEmblem className="h-8 w-auto -rotate-2" />
-          </div>
+        {/* Mobile / Tablet Compact Raw Callout + Thumb Fire Button */}
+        <div className="pointer-events-none absolute inset-x-4 bottom-20 flex flex-col items-center gap-2 text-center lg:hidden">
+          {mobileAimLocked ? (
+            <button
+              type="button"
+              onClick={() => fireCtrlRef.current()}
+              className="pointer-events-auto inline-flex min-h-[46px] items-center gap-2 rounded-full border-2 border-orange bg-orange px-7 py-2.5 font-mono text-xs font-extrabold uppercase tracking-[0.2em] text-charcoal shadow-[0_8px_28px_rgba(245,124,0,0.45)] active:scale-95 transition-transform cursor-pointer"
+            >
+              <Crosshair className="h-4 w-4" />
+              Fire Shot
+            </button>
+          ) : (
+            <>
+              <p className="font-display text-lg font-extrabold uppercase tracking-tight text-ivory sm:text-xl">
+                Hit All 8 In 6s = 10% Off* <span className="text-orange">(Prank Challenge)</span>
+              </p>
+              <div className="inline-flex items-center gap-2">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-sand">
+                  No Courage? Watch
+                </span>
+                <PogoTvEmblem className="h-8 w-auto -rotate-2" />
+              </div>
+            </>
+          )}
         </div>
 
         {/* You Got Pranked Overlay */}

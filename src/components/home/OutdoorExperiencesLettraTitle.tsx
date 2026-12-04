@@ -181,6 +181,7 @@ export function OutdoorExperiencesLettraTitle() {
 
       // Animation + pointer state
       let isVisible = false;
+      let inViewport = false;
       let revealStartedAt = 0;
       let targetHover = 0;
       let currentHover = 0;
@@ -197,13 +198,20 @@ export function OutdoorExperiencesLettraTitle() {
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting && !isVisible) {
-              isVisible = true;
-              revealStartedAt = performance.now();
+            inViewport = entry.isIntersecting;
+            if (entry.isIntersecting) {
+              if (!isVisible) {
+                isVisible = true;
+                revealStartedAt = performance.now();
+              }
+              if (!rafId && !cancelled) {
+                lastTime = performance.now();
+                rafId = requestAnimationFrame(tick);
+              }
             }
           }
         },
-        { threshold: 0.2 }
+        { threshold: 0.1, rootMargin: "100px" }
       );
       observer.observe(container);
 
@@ -237,7 +245,8 @@ export function OutdoorExperiencesLettraTitle() {
       let lastTime = performance.now();
 
       const tick = (now: number) => {
-        if (cancelled) return;
+        rafId = 0;
+        if (cancelled || !inViewport) return;
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
@@ -265,10 +274,12 @@ export function OutdoorExperiencesLettraTitle() {
         text.mesh.rotation.y = currentTilt.y;
 
         renderer.render(scene, camera);
-        rafId = requestAnimationFrame(tick);
+        // Render one initial frame, then animate only while in viewport
+      renderer.render(scene, camera);
       };
 
-      rafId = requestAnimationFrame(tick);
+      // Render one initial frame, then animate only while in viewport
+      renderer.render(scene, camera);
 
       cleanupFn = () => {
         cancelAnimationFrame(rafId);

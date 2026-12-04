@@ -124,8 +124,11 @@ export function ExperienceShowcaseSection() {
 
     let rafId = 0;
     let lastTime = performance.now();
+    let inView = false;
 
     const tick = (now: number) => {
+      rafId = 0;
+      if (!inView) return;
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
@@ -174,10 +177,28 @@ export function ExperienceShowcaseSection() {
       rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && !rafId) {
+          lastTime = performance.now();
+          rafId = window.requestAnimationFrame(tick);
+        }
+      },
+      { rootMargin: "120px" }
+    );
+    io.observe(viewport);
+
+    // Position initial frame immediately
+    const { slideW, viewportW, loopW } = metricsRef.current;
+    if (loopW > 0 && slideW > 0) {
+      const translateX = viewportW / 2 - slideW / 2 - offsetRef.current;
+      track.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, 0)`;
+    }
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      io.disconnect();
       ro.disconnect();
     };
   }, [reducedMotion, total]);
@@ -218,9 +239,7 @@ export function ExperienceShowcaseSection() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const mm = gsap.matchMedia();
-
-    mm.add("(min-width: 1024px)", () => {
+    const ctx = gsap.context(() => {
       gsap.fromTo(
         cards,
         {
@@ -249,29 +268,9 @@ export function ExperienceShowcaseSection() {
           },
         }
       );
-    });
+    }, grid);
 
-    mm.add("(max-width: 1023px)", () => {
-      gsap.fromTo(
-        cards,
-        { y: 28, opacity: 0, scale: 0.94 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.55,
-          stagger: 0.07,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: grid,
-            start: "top 86%",
-            once: true,
-          },
-        }
-      );
-    });
-
-    return () => mm.revert();
+    return () => ctx.revert();
   }, [reducedMotion]);
 
   // GSAP subtle spring lift on the active card
@@ -432,11 +431,11 @@ export function ExperienceShowcaseSection() {
                   alt={slide.alt}
                   fill
                   sizes="(max-width: 640px) 84vw, 72vw"
-                  className="object-cover blur-md scale-105"
+                  className="object-cover blur-[5px] scale-105 md:blur-md"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-charcoal/45 backdrop-blur-sm bg-gradient-to-t from-charcoal/90 via-charcoal/35 to-charcoal/30"
+                  className="absolute inset-0 bg-charcoal/55 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-charcoal/35 md:bg-charcoal/45 md:backdrop-blur-sm"
                 />
 
                 {/* Centered Editorial Staging Typography (No Box Background) */}

@@ -123,7 +123,7 @@ export function AdventureReelsSection() {
                 {/* Frosted glass blur layer */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-ivory/[0.06] bg-gradient-to-br from-ivory/[0.12] via-ivory/[0.03] to-transparent backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+                  className="absolute inset-0 bg-ivory/[0.06] bg-gradient-to-br from-ivory/[0.12] via-ivory/[0.03] to-transparent backdrop-blur-md md:backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
                 />
 
                 <div className="relative z-10 flex h-full flex-col items-center justify-center p-4">
